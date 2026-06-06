@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="sehan, sassara, sassa, ui/ux, java, software engineer, portfolio, 3d portfolio, webgl, futuristic, cyberpunk, scrollytelling">
+    <meta name="author" content="Sehan Sassara">
+    <title>Sassa // Cybernetic UI/UX Architect & Systems Engineer</title>
+
+    <!-- Tailwind CSS & Phosphor Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+    
+    <!-- Three.js (For High-Performance 3D Gravitational Particle Simulation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts: Syncopate, Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght=0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config with Futuristic Accent System -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Syncopate', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        void: '#010103',
+                        cyberCard: 'rgba(8, 8, 12, 0.95)',
+                        neonMint: 'var(--primary-color)',
+                        neonPurple: 'var(--secondary-color)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #2cfcda;
+            --primary-rgb: 44, 252, 218;
+            --secondary-color: #8b5cf6;
+            --secondary-rgb: 139, 92, 246;
+        }
+
+        body {
+            background-color: #010103;
+            color: #ececf1;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* GPU-Accelerated Scroll-Reveal Architecture */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Staggered Delay System */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Premium Obsidian Glassmorphism */
+        .cyber-glass {
+            background: rgba(8, 8, 12, 0.95);
+            border: 1px solid rgba(var(--primary-rgb), 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.01);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cyber-glass:hover {
+            border-color: rgba(var(--primary-rgb), 0.2);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.95), 
+                        inset 0 0 12px rgba(var(--primary-rgb), 0.01);
+            transform: translateY(-2px);
+        }
+
+        /* Elegant Scanner Line Animation */
+        .scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(var(--primary-rgb), 0.15), transparent);
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Cursor trail glowing particle dynamic */
+        .glowing-mesh-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(var(--primary-rgb), 0.02) 0%, transparent 60%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar configuration */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #010103;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--primary-rgb), 0.15);
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* WebGL Canvas Background */
+        #interactive-galaxy-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        /* Side scroll progress trackers */
+        .scroll-coordinate-dot {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-coordinate-dot.active {
+            background-color: var(--primary-color) !important;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.4);
+        }
+
+        .tech-blink {
+            animation: pulse-blink 1.5s infinite steps(2);
+        }
+        @keyframes pulse-blink {
+            to { opacity: 0.1; }
+        }
+
+        /* Sliding Sheets */
+        .slide-sheet {
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide-sheet.active {
+            transform: translateX(0);
+        }
+
+        /* Circular Radar Sweep */
+        .cyber-radar-ring {
+            border: 1px dashed rgba(var(--primary-rgb), 0.12);
+            animation: rotate-radar 24s linear infinite;
+        }
+        @keyframes rotate-radar {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- SCROLL STORYLINE EXCLUSIVES --- */
+        .storyline-section-wrapper {
+            position: relative;
+        }
+        
+        /* The dynamic path drawing line behind items */
+        .story-svg-track-wrapper {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .story-svg-line {
+            width: 4px;
+            height: 100%;
+        }
+
+        /* Story card reveal attributes */
+        .story-reveal-card {
+            opacity: 0.1;
+            transform: translateY(60px) scale(0.95);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .story-reveal-card.story-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            border-color: rgba(var(--primary-rgb), 0.3);
+        }
+
+        /* Glowing storytelling milestones */
+        .story-milestone-indicator {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .story-milestone-indicator.active {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 0 20px var(--primary-color), 0 0 40px rgba(var(--primary-rgb), 0.5);
+            transform: translate(-50%, -50%) scale(1.4) !important;
+        }
+
+        /* Cyberpunk calibration panel transitions */
+        .hud-panel {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+        }
+
+        /* Case study sheet transitions */
+        #case-study-backdrop {
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #case-study-backdrop.opacity-100 {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-neonMint/30 selection:text-white">
+
+    <!-- Global Celestial Scroll Progress Bar -->
+    <div id="scroll-progress-container" class="fixed top-0 left-0 w-full h-[3px] z-[60] bg-void pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-neonMint via-emerald-400 to-neonPurple transition-all duration-75"></div>
+    </div>
+
+    <!-- Floating Right-Margin Scroll Coordinate Tracker -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-6 font-tech text-[8px] tracking-[0.25em] text-zinc-600">
+        <a href="#hero-section" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">00 // CORE</span>
+            <div id="coord-dot-hero" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#about-section" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">01 // SYSTEMS</span>
+            <div id="coord-dot-about" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#skills-section" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">02 // CAPABILITY</span>
+            <div id="coord-dot-skills" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#storyline-journey" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">03 // STORY_MAP</span>
+            <div id="coord-dot-storyline" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#projects-section" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">04 // SHOWCASE</span>
+            <div id="coord-dot-projects" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#k11s-sandbox" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">05 // K11S_LAB</span>
+            <div id="coord-dot-sandbox" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#ai-studio" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">06 // AI_LABS</span>
+            <div id="coord-dot-ai" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+        <a href="#contact-section" class="flex items-center gap-3 group">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-neonMint">07 // TERMINAL</span>
+            <div id="coord-dot-contact" class="scroll-coordinate-dot w-2 h-2 rounded-full bg-zinc-800"></div>
+        </a>
+    </div>
+
+    <!-- Global Cursor Mesh Light Overlay -->
+    <div class="glowing-mesh-overlay" id="glowing-overlay"></div>
+
+    <!-- Interactive High-Performance WebGL Particles (Fixed Background) -->
+    <div id="interactive-galaxy-container"></div>
+
+    <!-- Floating Futuristic Tech Grid Matrix background -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-[0.015] bg-[linear-gradient(to_right,#2cfcda_1px,transparent_1px),linear-gradient(to_bottom,#2cfcda_1px,transparent_1px)] bg-[size:60px_60px]"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_60%_65%_at_50%_-10%,rgba(44,252,218,0.05),transparent_100%)]"></div>
+
+    <!-- Master Futuristic Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-void/50 backdrop-blur-2xl border-b border-neonMint/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex justify-between items-center">
+            <a href="#hero-section" class="font-tech text-sm tracking-widest text-white flex items-center gap-2.5 hover:text-neonMint transition">
+                <span>SASSA // INT</span><span class="w-2 h-2 bg-neonMint rounded-full animate-ping"></span>
+            </a>
+
+            <!-- Editorial Nav Coordinates -->
+            <nav class="hidden xl:flex items-center space-x-12 text-[10px] font-tech tracking-[0.25em] text-zinc-400">
+                <a href="#hero-section" class="hover:text-neonMint transition duration-300">CORE</a>
+                <a href="#about-section" class="hover:text-neonMint transition duration-300">SYSTEMS</a>
+                <a href="#skills-section" class="hover:text-neonMint transition duration-300">CAPABILITY</a>
+                <a href="#storyline-journey" class="hover:text-neonMint transition duration-300">STORY_MAP</a>
+                <a href="#projects-section" class="hover:text-neonMint transition duration-300">SHOWCASE</a>
+                <a href="#k11s-sandbox" class="text-zinc-200 hover:text-neonMint transition duration-300">K11S_LAB</a>
+                <a href="#ai-studio" class="text-neonMint hover:text-white transition duration-300 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neonMint animate-pulse"></span> AI_LAB
+                </a>
+                <a href="#contact-section" class="hover:text-neonMint transition duration-300">TERMINAL</a>
+            </nav>
+
+            <!-- Holographic UI Sound & Theme Panel Trigger -->
+            <div class="flex items-center gap-4">
+                <!-- Sound Toggle -->
+                <button id="sonic-hud-toggle" onclick="toggleMuteState()" class="w-10 h-10 rounded-xl bg-void border border-white/5 hover:border-neonMint text-zinc-400 hover:text-neonMint flex items-center justify-center transition" title="Toggle HUD Sonic Diagnostics">
+                    <i class="ph ph-speaker-slash text-base" id="sonic-toggle-icon"></i>
+                </button>
+                
+                <!-- Calibration Panel Toggle -->
+                <button id="hud-calibrator-trigger" onclick="toggleHUDCalibrator()" class="w-10 h-10 rounded-xl bg-void border border-white/5 hover:border-neonMint text-zinc-400 hover:text-neonMint flex items-center justify-center transition" title="Calibrate Matrix Palette">
+                    <i class="ph ph-sliders text-base"></i>
+                </button>
+
+                <!-- Mobile command toggle -->
+                <button id="mobile-menu-toggle" class="xl:hidden text-zinc-400 hover:text-neonMint transition focus:outline-none animate-pulse" aria-label="Toggle Menu">
+                    <i class="ph ph-command text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Futuristic HUD Calibrator Sidebar Dropdown -->
+        <div id="hud-calibrator-panel" class="hidden absolute top-full right-6 lg:right-12 mt-2 w-72 bg-void/95 border border-neonMint/20 rounded-2xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-50 hud-panel transition-all duration-300">
+            <span class="text-[8px] font-tech text-neonMint tracking-[0.3em] block mb-3">SYSTEM_CORE_CALIBRATION</span>
+            <div class="h-px bg-white/10 mb-4"></div>
+            
+            <p class="text-zinc-500 text-[10px] leading-relaxed mb-4 font-sans">Modify the electromagnetic spectrum filters of Sassa's immersive spatial parameters.</p>
+            
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <!-- Mint Core -->
+                <button onclick="calibrateAccentTheme('mint')" class="border border-neonMint/20 hover:border-neonMint bg-neonMint/5 p-3 rounded-xl flex flex-col items-center gap-1.5 transition">
+                    <div class="w-4 h-4 rounded-full bg-[#2cfcda]"></div>
+                    <span class="text-[8px] font-tech tracking-wider text-white">MINT_CORE</span>
+                </button>
+                <!-- Amber Core -->
+                <button onclick="calibrateAccentTheme('amber')" class="border border-white/5 hover:border-amber-400 bg-amber-400/5 p-3 rounded-xl flex flex-col items-center gap-1.5 transition">
+                    <div class="w-4 h-4 rounded-full bg-[#fbbf24]"></div>
+                    <span class="text-[8px] font-tech tracking-wider text-zinc-400">AMBER_CORE</span>
+                </button>
+                <!-- Crimson Core -->
+                <button onclick="calibrateAccentTheme('pink')" class="border border-white/5 hover:border-pink-500 bg-pink-500/5 p-3 rounded-xl flex flex-col items-center gap-1.5 transition">
+                    <div class="w-4 h-4 rounded-full bg-[#ec4899]"></div>
+                    <span class="text-[8px] font-tech tracking-wider text-zinc-400">HYPER_PINK</span>
+                </button>
+                <!-- Cyan Core -->
+                <button onclick="calibrateAccentTheme('cyan')" class="border border-white/5 hover:border-cyan-400 bg-cyan-400/5 p-3 rounded-xl flex flex-col items-center gap-1.5 transition">
+                    <div class="w-4 h-4 rounded-full bg-[#22d3ee]"></div>
+                    <span class="text-[8px] font-tech tracking-wider text-zinc-400">CYAN_GHOST</span>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between text-[7px] font-tech text-zinc-500">
+                <span>REACTIVE_WEBGL</span>
+                <span>STATE // ACTIVE</span>
+            </div>
+        </div>
+
+        <!-- Mobile holographic dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-void border-b border-neonMint/10 px-8 py-10 space-y-8">
+            <nav class="flex flex-col space-y-5 text-xs font-tech tracking-widest text-zinc-400">
+                <a href="#hero-section" class="mobile-link hover:text-neonMint transition">CORE</a>
+                <a href="#about-section" class="mobile-link hover:text-neonMint transition">SYSTEMS</a>
+                <a href="#skills-section" class="mobile-link hover:text-neonMint transition">CAPABILITY</a>
+                <a href="#storyline-journey" class="mobile-link hover:text-neonMint transition">STORY_MAP</a>
+                <a href="#projects-section" class="mobile-link hover:text-neonMint transition">SHOWCASE</a>
+                <a href="#k11s-sandbox" class="mobile-link hover:text-neonMint transition">K11S_LAB</a>
+                <a href="#ai-studio" class="mobile-link text-neonMint hover:text-white transition">AI_LAB</a>
+                <a href="#contact-section" class="mobile-link hover:text-neonMint transition">TERMINAL</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO (High-Impact Typography & Interactive Backgrounds) -->
+    <section id="hero-section" class="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden px-6 lg:px-12 select-none">
+        
+        <!-- Tech grid coordinates readout -->
+        <div class="absolute top-28 left-6 lg:left-12 font-tech text-[8px] text-zinc-500 tracking-[0.3em] flex flex-col gap-1.5 z-10">
+            <span>SYS_LOC // SABARAGAMUWA_SL</span>
+            <span>GRID_CORD // 7.3323° N, 80.3792° E</span>
+            <span class="text-neonMint flex items-center gap-1"><span class="w-1.5 h-1.5 bg-neonMint rounded-full animate-ping"></span> STATUS: COLLABORATIVE_ACTIVE</span>
+        </div>
+
+        <!-- Futuristic Right Diagnostics Block -->
+        <div class="absolute top-28 right-6 lg:right-12 text-right font-tech text-[8px] text-zinc-500 tracking-[0.3em] flex flex-col gap-1.5 z-10">
+            <span>MODEL_SPEED // 24000_HZ_L16</span>
+            <span>STREAMING // GEMINI_3_LIVE</span>
+            <span id="digital-clock" class="text-zinc-300 font-bold">UTC_TIME // 00:00:00 <span class="tech-blink text-neonMint">_</span></span>
+        </div>
+
+        <!-- Core Centralized Futuristic Editorial Node -->
+        <div class="relative z-10 text-center max-w-6xl mx-auto space-y-8 px-4 mt-12">
+            
+            <div class="inline-flex items-center gap-3 bg-neonMint/5 border border-neonMint/20 px-5 py-2 rounded-full mb-1">
+                <span class="w-1.5 h-1.5 bg-neonMint rounded-full animate-ping"></span>
+                <span class="text-[9px] font-tech tracking-[0.35em] text-neonMint uppercase">FUTURISTIC UI/UX & SYSTEM DESIGN ARC</span>
+            </div>
+
+            <!-- Massive Editorial Kinetic Typography -->
+            <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black font-tech tracking-tighter text-white uppercase leading-none">
+                SASS<span id="editorial-italic-name" class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint via-emerald-400 to-neonPurple">ARA</span>
+            </h1>
+
+            <p class="text-zinc-400 text-xs sm:text-sm md:text-base max-w-2xl mx-auto font-light tracking-wide leading-relaxed">
+                Bridging elegant visual interfaces with structural software logic. I architect clean digital spaces, design high-fidelity systems in Figma, and build them using robust engineering patterns.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 pt-8">
+                <a href="#storyline-journey" class="bg-neonMint hover:bg-white text-void font-tech text-[10px] tracking-widest px-10 py-5 rounded-full transition-all duration-300 hover:scale-105 shadow-[0_10px_35px_rgba(var(--primary-rgb),0.2)]">
+                    ENTER_STORYLINE
+                </a>
+                <a href="#contact-section" class="bg-cyberCard text-white border border-neonMint/20 hover:border-neonMint font-tech text-[10px] tracking-widest px-10 py-5 rounded-full transition-all duration-300 hover:bg-neonMint/10">
+                    TERMINAL_CONNECT
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator widget -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-zinc-500">
+            <span class="text-[8px] font-tech tracking-[0.4em] font-medium animate-pulse text-neonMint">SCROLL_DOWN</span>
+            <div class="w-px h-10 bg-gradient-to-b from-neonMint to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: BENTO MATRIX ECOSYSTEM (Modular Information Map) -->
+    <section id="about-section" class="py-32 px-6 lg:px-12 max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-6 reveal-on-scroll">
+            <div>
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">01 // CORE_COORDINATES</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight mt-3 text-white">BENTO <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Diagnostic.</span></h2>
+            </div>
+            <p class="text-zinc-500 text-xs max-w-sm font-light leading-relaxed tracking-wide">
+                A localized interactive diagnostic matrix graphing my design philosophies, core variables, and responsive systems engineering components.
+            </p>
+        </div>
+
+        <!-- Bento Modular System -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Card 1: Core Philosophy (Span 2 Columns) -->
+            <div class="cyber-glass md:col-span-2 p-10 md:p-14 rounded-[32px] relative overflow-hidden flex flex-col justify-between group reveal-on-scroll">
+                <div class="scanner-line"></div>
+                <div class="absolute top-0 right-0 w-80 h-80 bg-neonMint/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+                
+                <div class="space-y-8 relative z-10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-neonMint/5 flex items-center justify-center text-neonMint border border-neonMint/20 shadow-[0_0_15px_rgba(var(--primary-rgb),0.05)]">
+                            <i class="ph ph-cpu text-lg"></i>
+                        </div>
+                        <span class="text-[9px] font-tech tracking-widest text-zinc-400">PHILOSOPHICAL_CORE</span>
+                    </div>
+                    <p class="text-lg md:text-2xl lg:text-3xl font-light text-zinc-100 leading-relaxed font-sans">
+                        "Most developers disregard spatial balance, and visual designers rarely compile architecture. <strong class="font-bold text-white text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple">I engineer my space at the zero-point intersection.</strong>"
+                    </p>
+                    <p class="text-zinc-400 text-xs md:text-sm leading-relaxed font-light font-sans tracking-wide">
+                        Completing specialized academic tracks at the <strong class="text-neonMint">Institute of Software Engineering (IJSE)</strong>, I have unified procedural logic frameworks (Java Layered MVC structures) with crisp high-fidelity wireframing inside Figma.
+                    </p>
+                </div>
+
+                <div class="pt-10 flex flex-wrap items-center gap-4 relative z-10">
+                    <a href="assets/pdf/Modern%20Professional%20CV%20Resume.pdf" download class="inline-flex items-center gap-3 bg-neonMint hover:bg-white text-void font-tech text-[10px] tracking-wider px-8 py-4 rounded-2xl transition duration-300 hover:scale-[1.02]">
+                        <i class="ph ph-download-simple text-sm"></i> DOWNLOAD_CV_MANIFEST
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Volleyball Spike Reflex Card -->
+            <div class="cyber-glass p-10 rounded-[32px] relative overflow-hidden flex flex-col justify-between group reveal-on-scroll delay-100">
+                <div class="scanner-line"></div>
+                <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-neonPurple/10 to-transparent opacity-30 pointer-events-none"></div>
+
+                <div class="space-y-8 relative z-10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-neonMint/5 flex items-center justify-center text-neonMint border border-neonMint/20">
+                            <i class="ph ph-volleyball text-lg"></i>
+                        </div>
+                        <span class="text-[9px] font-tech tracking-widest text-zinc-400">SPATIAL_REFLEXES</span>
+                    </div>
+                    <h3 class="text-xl font-tech font-bold text-white tracking-tight leading-tight">CHAMPIONSHIP VOLLEYBALL</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed font-light font-sans">
+                        Sustaining competitive play as a regional club hitter trains visual tracking parameters and rapid technical operations under peak project execution thresholds.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between text-[8px] font-tech tracking-widest text-neonMint uppercase pt-8 relative z-10">
+                    <span>REGIONAL_ATHLETICS</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-neonMint animate-ping"></span>
+                </div>
+            </div>
+
+            <!-- Card 3: Personal Credentials Grid -->
+            <div class="cyber-glass p-10 rounded-[32px] relative overflow-hidden flex flex-col justify-between group reveal-on-scroll">
+                <div class="space-y-8 relative z-10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-neonMint/5 flex items-center justify-center text-neonMint border border-neonMint/20">
+                            <i class="ph ph-terminal text-lg"></i>
+                        </div>
+                        <span class="text-[9px] font-tech tracking-widest text-zinc-400">DATA_STRUCTURE</span>
+                    </div>
+                    <ul class="space-y-5 text-xs font-sans">
+                        <li class="flex justify-between py-2 border-b border-white/5"><span class="text-zinc-500">Birth:</span> <span class="text-zinc-200 font-semibold font-tech text-[10px]">31_07_2002</span></li>
+                        <li class="flex justify-between py-2 border-b border-white/5"><span class="text-zinc-500">Hotline:</span> <span class="text-zinc-200 font-semibold">078 845 3492</span></li>
+                        <li class="flex justify-between py-2 border-b border-white/5"><span class="text-zinc-500">Mail_Hex:</span> <span class="text-zinc-200 font-semibold select-all text-[11px]">sehansassara2002@gmail.com</span></li>
+                        <li class="flex justify-between py-2"><span class="text-zinc-500">Scope:</span> <span class="text-neonMint font-bold tracking-wider font-tech text-[9px]">FREELANCE_ACTIVE</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 4: Passions Dynamic Node -->
+            <div class="cyber-glass md:col-span-2 p-10 rounded-[32px] relative overflow-hidden flex flex-col justify-between group reveal-on-scroll delay-150">
+                <div class="space-y-8 relative z-10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-9 h-9 rounded-xl bg-neonMint/5 flex items-center justify-center text-neonMint border border-neonMint/20">
+                            <i class="ph ph-heart-break text-lg"></i>
+                        </div>
+                        <span class="text-[9px] font-tech tracking-widest text-zinc-400">CAPABILITIES_QUADRANT</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-tech">
+                        <div class="bg-void/80 border border-white/5 p-5 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-neonMint/30 transition-all duration-500">
+                            <i class="ph ph-figma-logo text-2xl text-purple-400 animate-pulse"></i>
+                            <span class="text-[8px] font-bold tracking-wider text-zinc-400">FIGMA_UX</span>
+                        </div>
+                        <div class="bg-void/80 border border-white/5 p-5 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-neonMint/30 transition-all duration-500">
+                            <i class="ph ph-coffee text-2xl text-amber-500 animate-pulse"></i>
+                            <span class="text-[8px] font-bold tracking-wider text-zinc-400">JAVA_MVC</span>
+                        </div>
+                        <div class="bg-void/80 border border-white/5 p-5 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-neonMint/30 transition-all duration-500">
+                            <i class="ph ph-code text-2xl text-cyan-400 animate-pulse"></i>
+                            <span class="text-[8px] font-bold tracking-wider text-zinc-400">HTML_CSS</span>
+                        </div>
+                        <div class="bg-void/80 border border-white/5 p-5 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-neonMint/30 transition-all duration-500">
+                            <i class="ph ph-activity text-2xl text-emerald-400 animate-pulse"></i>
+                            <span class="text-[8px] font-bold tracking-wider text-zinc-400">SPATIAL_UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: SYSTEM CAPABILITY DASHBOARD (Expertise Hub) -->
+    <section id="skills-section" class="py-32 bg-void relative z-10 border-y border-neonMint/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-24 space-y-4 reveal-on-scroll">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">02 // CAPABILITY_SCOPES</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white">SYSTEM <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Diagnostic.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    Test my technical architecture stack directly in real-time. Hover or click diagnostic targets to view active holographic parameters.
+                </p>
+            </div>
+
+            <!-- Double Column layout -->
+            <div class="grid lg:grid-cols-12 gap-12 items-stretch" id="skills-wrapper">
+                
+                <!-- Left Control console: Interactive System Quadrants (50%) -->
+                <div class="lg:col-span-5 flex flex-col justify-between cyber-glass p-8 md:p-12 rounded-[32px] space-y-10 reveal-on-scroll">
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-tech font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-neonMint animate-pulse"></span>
+                            DIAGNOSTIC_SELECT
+                        </h3>
+                        <p class="text-zinc-500 text-xs font-sans leading-relaxed">Select a structural framework below to review active compiling metric loops.</p>
+                    </div>
+
+                    <!-- Interactive Diagnostic selectors -->
+                    <div class="space-y-4">
+                        <button onclick="switchDiagnostic('ux')" id="diag-btn-ux" class="w-full text-left bg-neonMint/5 border border-neonMint/20 hover:border-neonMint hover:bg-neonMint/10 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
+                            <span class="text-xs font-tech tracking-widest text-white">UI/UX Figma Architecture</span>
+                            <i class="ph ph-scan text-neonMint text-lg"></i>
+                        </button>
+                        <button onclick="switchDiagnostic('java')" id="diag-btn-java" class="w-full text-left bg-void border border-white/5 hover:border-neonMint hover:bg-neonMint/10 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
+                            <span class="text-xs font-tech tracking-widest text-zinc-400">Java Layered MVC Logic</span>
+                            <i class="ph ph-brackets-curly text-zinc-400 text-lg"></i>
+                        </button>
+                        <button onclick="switchDiagnostic('web')" id="diag-btn-web" class="w-full text-left bg-void border border-white/5 hover:border-neonMint hover:bg-neonMint/10 p-5 rounded-2xl flex items-center justify-between transition-all duration-300">
+                            <span class="text-xs font-tech tracking-widest text-zinc-400">Responsive Tailwind Frontend</span>
+                            <i class="ph ph-layout text-zinc-400 text-lg"></i>
+                        </button>
+                    </div>
+
+                    <div class="font-tech text-[8px] text-zinc-500 tracking-[0.25em] flex justify-between pt-6 border-t border-white/5">
+                        <span>CORE // MATRIX_ENGINE</span>
+                        <span>COMPILED // OK_200</span>
+                    </div>
+                </div>
+
+                <!-- Right screen: Holographic Diagnostics Display (50%) -->
+                <div class="lg:col-span-7 cyber-glass p-8 md:p-12 rounded-[32px] flex flex-col justify-between relative overflow-hidden reveal-on-scroll delay-150" id="circular-skills-block">
+                    <div class="scanner-line"></div>
+                    <div class="absolute -top-10 -right-10 w-48 h-48 bg-neonMint/5 rounded-full filter blur-2xl pointer-events-none"></div>
+
+                    <div class="space-y-6 relative z-10 mb-8">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase" id="diag-scope-title">UI/UX Spatial Wireframes</h3>
+                            <span class="font-tech text-[9px] text-zinc-500 tracking-widest" id="diag-scope-percent">ACTIVE_METRIC // 90%</span>
+                        </div>
+                        <div class="h-px bg-white/5"></div>
+                    </div>
+
+                    <!-- Diagnostic Output Viewport -->
+                    <div class="grid sm:grid-cols-12 gap-8 items-center py-6 relative z-10">
+                        
+                        <!-- Mini Diagnostic radar ring -->
+                        <div class="sm:col-span-5 flex justify-center">
+                            <div class="relative w-44 h-44 flex items-center justify-center">
+                                <div class="absolute inset-0 rounded-full border border-neonMint/5 cyber-radar-ring"></div>
+                                <div class="absolute w-36 h-36 rounded-full border border-neonMint/10"></div>
+                                <div class="absolute w-28 h-28 rounded-full border border-neonMint/20 border-dashed animate-spin"></div>
+                                <div class="text-center font-tech">
+                                    <span class="text-2xl font-black text-white" id="diag-core-percent">90%</span>
+                                    <span class="block text-[7px] text-zinc-500 mt-1 tracking-widest">STABLE_VAL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Parameter breakdown parameters -->
+                        <div class="sm:col-span-7 space-y-6 font-sans">
+                            <p class="text-xs text-zinc-400 leading-relaxed font-light" id="diag-scope-des">
+                                Formulating structured structural maps, visual grids, and advanced responsive layout schemes in Figma. Delivering premium visual templates with custom interactions.
+                            </p>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-[9px] font-tech text-zinc-500 mb-1.5 tracking-wider">
+                                        <span>INTERFACE_DYNAMICS</span>
+                                        <span id="param-val-1">92%</span>
+                                    </div>
+                                    <div class="h-1 bg-zinc-950 rounded-full overflow-hidden">
+                                        <div id="param-bar-1" class="h-full bg-neonMint rounded-full transition-all duration-1000" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[9px] font-tech text-zinc-500 mb-1.5 tracking-wider">
+                                        <span>SYSTEM_COMPILING</span>
+                                        <span id="param-val-2">88%</span>
+                                    </div>
+                                    <div class="h-1 bg-zinc-950 rounded-full overflow-hidden">
+                                        <div id="param-bar-2" class="h-full bg-neonPurple rounded-full transition-all duration-1000" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Mini system trace logs -->
+                    <div class="pt-8 border-t border-white/5 flex flex-wrap items-center justify-between text-[8px] font-tech text-zinc-500 tracking-[0.2em] relative z-10">
+                        <span id="diag-log-line">TRACE_LOGS // Figma core loaded successfully</span>
+                        <span>GRID // OK_SYS_CORE</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: STYLISH SCROLL STORYLINE & CHRONOLOGY -->
+    <section id="storyline-journey" class="py-32 bg-void relative z-10 overflow-hidden storyline-section-wrapper">
+        
+        <!-- Interactive Side Navigation Indicator (Scroll Sync Coordinates) -->
+        <div class="absolute left-6 lg:left-12 top-1/3 -translate-y-1/2 z-20 hidden md:flex flex-col gap-4 font-tech text-[8px] tracking-[0.2em] text-zinc-600">
+            <span class="text-neonMint border-b border-neonMint/20 pb-2">STORY_NODE_STATUS</span>
+            <div class="flex items-center gap-2"><div id="story-step-0" class="w-1.5 h-1.5 rounded-full bg-zinc-800 transition-colors"></div> <span id="label-step-0" class="transition-all">01 // IGNITION</span></div>
+            <div class="flex items-center gap-2"><div id="story-step-1" class="w-1.5 h-1.5 rounded-full bg-zinc-800 transition-colors"></div> <span id="label-step-1" class="transition-all">02 // ACADEMICS</span></div>
+            <div class="flex items-center gap-2"><div id="story-step-2" class="w-1.5 h-1.5 rounded-full bg-zinc-800 transition-colors"></div> <span id="label-step-2" class="transition-all">03 // REFLEXES</span></div>
+            <div class="flex items-center gap-2"><div id="story-step-3" class="w-1.5 h-1.5 rounded-full bg-zinc-800 transition-colors"></div> <span id="label-step-3" class="transition-all">04 // FIGMA_CORE</span></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 mb-20">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">03 // CHRONOLOGY_STORYLINE</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white">THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Sass Story.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    Scroll downward to trace my path. As you scroll, the narrative network draws connection vectors through my career, design transitions, and logic development blocks.
+                </p>
+            </div>
+        </div>
+
+        <!-- The Dynamic SVG Path Line Overlay -->
+        <div class="story-svg-track-wrapper">
+            <svg class="story-svg-line" preserveAspectRatio="none">
+                <!-- Outer track path -->
+                <line x1="2" y1="0" x2="2" y2="100%" stroke="rgba(255, 255, 255, 0.03)" stroke-width="4" />
+                <!-- Dynamic drawing line filled via scroll handler JS -->
+                <line id="story-animated-svg-line" x1="2" y1="0" x2="2" y2="0" stroke="url(#neon-story-grad)" stroke-width="4" stroke-linecap="round" />
+                
+                <defs>
+                    <linearGradient id="neon-story-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="var(--primary-color)" />
+                        <stop offset="100%" stop-color="var(--secondary-color)" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Storyline Points list -->
+        <div class="max-w-5xl mx-auto px-6 relative z-10 space-y-32 md:space-y-48 pb-20">
+
+            <!-- Story Beat 1: Ordinary & Advanced Levels -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-12 story-reveal-card" data-step-index="0">
+                <!-- Milestone node dot -->
+                <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden md:block w-3.5 h-3.5 rounded-full bg-zinc-900 border-2 border-zinc-800 z-20 story-milestone-indicator" id="milestone-0"></div>
+                
+                <!-- Narrative details block -->
+                <div class="w-full md:w-[42%] text-right order-1 md:order-1">
+                    <span class="text-[10px] font-tech tracking-[0.3em] text-neonMint font-bold block mb-2">2017 - 2020 // STAGE_01</span>
+                    <h3 class="text-xl font-tech font-bold text-white tracking-tight">The Academic Foundation</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed font-light font-sans mt-4">
+                        Beginning my studies at Hiriwadunna Maha Vidyalaya and Swarnajayanthi Vidyalaya. Passing Advanced Level exams while developing strong English capabilities, laying down the early analytical coordinates required to step confidently into software systems.
+                    </p>
+                </div>
+                <!-- Visual highlight block -->
+                <div class="w-full md:w-[42%] order-2 md:order-2">
+                    <div class="cyber-glass p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600" alt="Coding foundation" class="w-full h-40 object-cover rounded-xl opacity-40 group-hover:opacity-60 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/2cfcda?text=Ignition+Metrics';">
+                        <div class="flex items-center justify-between text-[8px] font-tech text-zinc-500 mt-4">
+                            <span>GRID_STATUS // PASS_OL_AL</span>
+                            <span>SABARAGAMUWA_SL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Beat 2: IJSE Software Engineering Studies -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-12 story-reveal-card" data-step-index="1">
+                <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden md:block w-3.5 h-3.5 rounded-full bg-zinc-900 border-2 border-zinc-800 z-20 story-milestone-indicator" id="milestone-1"></div>
+                
+                <div class="w-full md:w-[42%] order-1 md:order-2 text-left md:text-left">
+                    <span class="text-[10px] font-tech tracking-[0.3em] text-neonPurple font-bold block mb-2">2020 - 2021 // STAGE_02</span>
+                    <h3 class="text-xl font-tech font-bold text-white tracking-tight">Decoupled Systems Logic</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed font-light font-sans mt-4">
+                        Enrolling at the <strong class="text-neonPurple font-medium">Institute of Software Engineering (IJSE)</strong>. Compiling intensive Java Layered MVC code bases, managing MySQL database relations, and capturing the **Best Innovative Solution** at the Innovesta Project Exhibition.
+                    </p>
+                </div>
+                <div class="w-full md:w-[42%] order-2 md:order-1">
+                    <div class="cyber-glass p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600" alt="Decoupled MVC systems" class="w-full h-40 object-cover rounded-xl opacity-40 group-hover:opacity-60 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/2cfcda?text=IJSE+Engineering';">
+                        <div class="flex items-center justify-between text-[8px] font-tech text-zinc-500 mt-4">
+                            <span>RECOGNITION // INNOVESTA_AWARD</span>
+                            <span>COMPILING_STABLE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Beat 3: The Athletic Reflex Variable -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-12 story-reveal-card" data-step-index="2">
+                <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden md:block w-3.5 h-3.5 rounded-full bg-zinc-900 border-2 border-zinc-800 z-20 story-milestone-indicator" id="milestone-2"></div>
+                
+                <div class="w-full md:w-[42%] text-right order-1 md:order-1">
+                    <span class="text-[10px] font-tech tracking-[0.3em] text-neonMint font-bold block mb-2">PASSION // VARIABLE_03</span>
+                    <h3 class="text-xl font-tech font-bold text-white tracking-tight">Volleyball Stress Shield</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed font-light font-sans mt-4">
+                        Representing school squads and dual regional athletic clubs as an explosive hitter. Competitive volleyball trains critical stress-management frameworks, visual tracking, and extreme coordination loops to navigate intense software deployment timelines under pressure.
+                    </p>
+                </div>
+                <div class="w-full md:w-[42%] order-2 md:order-2">
+                    <div class="cyber-glass p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&q=80&w=600" alt="Volleyball team metrics" class="w-full h-40 object-cover rounded-xl opacity-40 group-hover:opacity-60 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/2cfcda?text=Athletic+Reflexes';">
+                        <div class="flex items-center justify-between text-[8px] font-tech text-zinc-500 mt-4">
+                            <span>OUTLET // CALM_UNDER_PRESSURE</span>
+                            <span>REGIONAL_ATHLETICS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Beat 4: Elite UI/UX Spatial Domination -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-12 story-reveal-card" data-step-index="3">
+                <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 hidden md:block w-3.5 h-3.5 rounded-full bg-zinc-900 border-2 border-zinc-800 z-20 story-milestone-indicator" id="milestone-3"></div>
+                
+                <div class="w-full md:w-[42%] order-1 md:order-2 text-left md:text-left">
+                    <span class="text-[10px] font-tech tracking-[0.3em] text-neonPurple font-bold block mb-2">TARGET // CURRENT_FUTURE</span>
+                    <h3 class="text-xl font-tech font-bold text-white tracking-tight">The Modern Spatial Vision</h3>
+                    <p class="text-zinc-400 text-xs leading-relaxed font-light font-sans mt-4">
+                        Why clients trust Sass: because I don't just create passive drawings inside Figma. I build intuitive layouts grounded in actual computational logic, bringing modern high-fidelity digital platforms to life.
+                    </p>
+                </div>
+                <div class="w-full md:w-[42%] order-2 md:order-1">
+                    <div class="cyber-glass p-6 rounded-2xl relative overflow-hidden group">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1541462608141-2758733e30fc?auto=format&fit=crop&q=80&w=600" alt="UI/UX figma layout systems" class="w-full h-40 object-cover rounded-xl opacity-40 group-hover:opacity-60 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/09090b/2cfcda?text=Spatial+UI+UX';">
+                        <div class="flex items-center justify-between text-[8px] font-tech text-zinc-500 mt-4">
+                            <span>FOCUS // FIGMA_TO_CODE</span>
+                            <span>ACTIVE_FREELANCE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5: KINETIC PROJECT PRESENTATION DECK -->
+    <section id="projects-section" class="py-32 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8 reveal-on-scroll">
+            <div>
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">04 // CORE_DEPLOYMENTS</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white mt-3">SYS_SHOWROOM. <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Active</span></h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="prev-project-btn" class="w-14 h-14 rounded-full bg-void border border-white/5 flex items-center justify-center text-zinc-400 hover:text-neonMint hover:border-neonMint transition duration-300" aria-label="Previous Slide">
+                    <i class="ph ph-arrow-left text-lg"></i>
+                </button>
+                <button id="next-project-btn" class="w-14 h-14 rounded-full bg-void border border-white/5 flex items-center justify-center text-zinc-400 hover:text-neonMint hover:border-neonMint transition duration-300" aria-label="Next Slide">
+                    <i class="ph ph-arrow-right text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Slider Viewport -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative reveal-on-scroll delay-100">
+            <div class="overflow-hidden" id="slider-viewport">
+                <div id="projects-carousel" class="flex gap-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] select-none">
+                    
+                    <!-- Card Item 1 -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=800" alt="Seafood management System" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=LNV+SeaFood';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-neonMint text-void text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.2)]">CORE_JAVA_MVC</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">LNV Seafood System</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Full MVC architecture built to manage active retail trajectories, automated MySQL product queues, custom analytics representation, and direct billing frameworks.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('lnv-seafood')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 2 -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Seafood Layered Architecture" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=Layered+Seafood';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-neonPurple text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(var(--secondary-rgb),0.2)]">LAYERED_ARCH</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">Seafood Layered Conversion</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Refactored layered model architecture cleanly separating controllers, service layers, and core repository nodes for premium system scaling parameters.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('layered-seafood')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 3 -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=800" alt="Connect Four Game AI" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=Connect+Four+AI';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-cyan-600 text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full">ALGORITHMIC_AI</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">Connect 4 Interactive AI</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Intelligent Connect 4 algorithms implementing dynamic tree-search algorithms to pit users against advanced decision matrices.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('connect-four')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 4 -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800" alt="Inventory Management System" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=Supermarket+Inv';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-emerald-600 text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full">INVENTORY_LOG</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">Supermarket Inventory System</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    A structured inventory logging application built strictly with Java standard libraries to govern additions, logs, and deletions.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('supermarket-inv')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 5: ECA Capstone -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="ECA Campus Management" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=ECA+Capstone';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-blue-600 text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full">NEXTJS_FULLSTACK</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">ECA Campus Management Webapp</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Enterprise-grade frontend application managing students, academic programs, and enrollments through microservices architecture with Next.js 16 and React 19.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('eca-capstone')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 6: Sass Money Manager -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1512941691920-25bdb67afbaf?auto=format&fit=crop&q=80&w=800" alt="Money Manager Mobile App" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=Money+Manager';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-purple-600 text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full">REACT_NATIVE</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">Sass Money Manager</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Cross-platform mobile application built with Expo and React Native for personal finance management with offline-first architecture.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('sass-money-manager')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Item 7: TravelEase -->
+                    <div class="w-full sm:w-[48%] lg:w-[32%] flex-shrink-0 cyber-glass rounded-3xl overflow-hidden group flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-zinc-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=800" alt="TravelEase Hotel System" class="w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x600/09090b/2cfcda?text=TravelEase';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent"></div>
+                                <span class="absolute top-4 left-4 bg-orange-600 text-white text-[8px] font-tech font-black tracking-widest uppercase px-3 py-1.5 rounded-full">ECOMMERCE</span>
+                            </div>
+                            <div class="p-8 space-y-4">
+                                <h3 class="text-lg font-tech font-bold text-white group-hover:text-neonMint transition-colors">TravelEase Hotel & Tours</h3>
+                                <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed line-clamp-3">
+                                    Comprehensive hotel and tour management system with Stripe payment integration, booking management, and admin analytics dashboard.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-8 pt-0">
+                            <button onclick="openCaseStudy('travelease')" class="text-neonMint font-tech text-[9px] tracking-widest flex items-center gap-2 group/btn hover:text-white transition-all">
+                                ANALYZE_CASE_STUDY <i class="ph ph-arrow-right group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5.5: THE K11S INTERACTIVE SNEAKER DESIGNER SANDBOX (MASTERPIECE PLAYGROUND) -->
+    <section id="k11s-sandbox" class="py-32 bg-void relative z-10 border-y border-neonMint/10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4 reveal-on-scroll">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">05 // LIVE_DEMO_PLAYGROUND</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white mt-3">K11S // <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Customizer.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    Test my UI/UX interactive development directly. Customize the high-top streetwear sneaker specs below—modifying paint values, base materials, and glowing neon parameters in real-time.
+                </p>
+            </div>
+
+            <!-- Customizer layout grid -->
+            <div class="grid lg:grid-cols-12 gap-12 items-center reveal-on-scroll">
+                
+                <!-- Left: SVG Sneaker Graphic viewport (7 Columns) -->
+                <div class="lg:col-span-7 flex items-center justify-center p-8 md:p-12 cyber-glass rounded-[32px] min-h-[400px] relative overflow-hidden group">
+                    <div class="scanner-line"></div>
+                    <div class="absolute inset-0 bg-radial-gradient(circle_at_center,rgba(var(--primary-rgb),0.02)_0%,transparent_70%) pointer-events-none"></div>
+                    
+                    <!-- Beautiful Customizable Streetwear Sneaker SVG Vector -->
+                    <svg id="sneaker-svg" viewBox="0 0 100 60" class="w-full h-auto max-w-md drop-shadow-[0_20px_50px_rgba(var(--primary-rgb),0.25)] transition-all duration-500">
+                        <defs>
+                            <linearGradient id="carbon-pattern" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#111" />
+                                <stop offset="50%" stop-color="#222" />
+                                <stop offset="100%" stop-color="#111" />
+                            </linearGradient>
+                            <linearGradient id="neon-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--primary-color)" />
+                                <stop offset="100%" stop-color="var(--secondary-color)" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Back Sole Layer -->
+                        <path id="sneaker-sole" d="M 12 47 Q 48 51 88 47 L 84 41 Q 48 42 16 41 Z" fill="#2a2a2f" class="transition-all duration-300"/>
+                        <!-- Main Body Base Layer -->
+                        <path id="sneaker-body" d="M 16 41 C 12 28 26 11 39 13 C 46 15 51 24 66 29 C 76 31 84 36 84 41 Z" fill="#0c0c11" stroke="#ffffff10" stroke-width="0.5" class="transition-all duration-300"/>
+                        <!-- Midsole Accent Panel -->
+                        <path id="sneaker-accent" d="M 39 19 Q 49 31 74 34 Q 64 40 46 34 Z" fill="var(--primary-color)" class="transition-all duration-300"/>
+                        <!-- Futuristic Carbon Heel Counter -->
+                        <path id="sneaker-heel" d="M 16 41 C 14 34 18 25 24 25 C 26 30 22 36 21 41 Z" fill="#1f1f24" class="transition-all duration-300"/>
+                        <!-- Laces -->
+                        <path id="sneaker-laces" d="M 36 19 L 43 28 M 39 17 L 47 26 M 42 15 L 51 23" stroke="#ececf1" stroke-width="1.2" stroke-linecap="round" class="transition-all duration-300"/>
+                        <!-- Streetwear Decal Logo: K11S Kanji & Circle -->
+                        <g id="sneaker-decal-logo" class="opacity-80 transition-all duration-300">
+                            <circle cx="58" cy="24" r="3" fill="none" stroke="var(--primary-color)" stroke-width="0.5" class="animate-pulse" />
+                            <path d="M 57 23 L 59 25 M 59 23 L 57 25" stroke="var(--primary-color)" stroke-width="0.5" />
+                        </g>
+                    </svg>
+
+                    <!-- Bottom Spec readout tags -->
+                    <div class="absolute bottom-6 left-8 right-8 flex justify-between font-tech text-[8px] tracking-[0.2em] text-zinc-500">
+                        <span id="custom-weight-tag">MASS // 280G_RETINA</span>
+                        <span id="custom-status-tag">STATUS // CONFIGURING</span>
+                    </div>
+                </div>
+
+                <!-- Right: Configuration controls & dynamic checkout metrics (5 Columns) -->
+                <div class="lg:col-span-5 space-y-8 flex flex-col justify-between">
+                    
+                    <!-- Material switches -->
+                    <div class="space-y-4">
+                        <h4 class="text-[9px] font-tech text-neonMint tracking-widest uppercase">Select Custom Base Material</h4>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="setSneakerMaterial('matte')" id="mat-btn-matte" class="border border-neonMint/20 bg-neonMint/5 p-4 rounded-2xl flex flex-col items-center justify-center gap-1 transition text-white">
+                                <i class="ph ph-paint-brush text-lg"></i>
+                                <span class="text-[7px] font-tech tracking-wider">MATTE_CORE</span>
+                            </button>
+                            <button onclick="setSneakerMaterial('carbon')" id="mat-btn-carbon" class="border border-white/5 bg-void p-4 rounded-2xl flex flex-col items-center justify-center gap-1 transition text-zinc-400 hover:border-neonMint">
+                                <i class="ph ph-grid-nine text-lg"></i>
+                                <span class="text-[7px] font-tech tracking-wider">CARBON_SPEC</span>
+                            </button>
+                            <button onclick="setSneakerMaterial('cyber')" id="mat-btn-cyber" class="border border-white/5 bg-void p-4 rounded-2xl flex flex-col items-center justify-center gap-1 transition text-zinc-400 hover:border-neonMint">
+                                <i class="ph ph-lightning text-lg"></i>
+                                <span class="text-[7px] font-tech tracking-wider">CYBER_GLOW</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Color accents switches -->
+                    <div class="space-y-4">
+                        <h4 class="text-[9px] font-tech text-neonMint tracking-widest uppercase">Decal Accent Tint</h4>
+                        <div class="flex gap-4">
+                            <!-- Color nodes -->
+                            <button onclick="setSneakerAccent('#2cfcda', 'MINT')" class="w-8 h-8 rounded-full bg-[#2cfcda] border-2 border-white/10 hover:border-white transition scale-100 hover:scale-110" title="Mint"></button>
+                            <button onclick="setSneakerAccent('#8b5cf6', 'PURPLE')" class="w-8 h-8 rounded-full bg-[#8b5cf6] border-2 border-white/10 hover:border-white transition scale-100 hover:scale-110" title="Purple"></button>
+                            <button onclick="setSneakerAccent('#f59e0b', 'AMBER')" class="w-8 h-8 rounded-full bg-[#f59e0b] border-2 border-white/10 hover:border-white transition scale-100 hover:scale-110" title="Amber"></button>
+                            <button onclick="setSneakerAccent('#ec4899', 'CRIMSON')" class="w-8 h-8 rounded-full bg-[#ec4899] border-2 border-white/10 hover:border-white transition scale-100 hover:scale-110" title="Crimson"></button>
+                        </div>
+                    </div>
+
+                    <!-- Live responsive Order compilation panel -->
+                    <div class="cyber-glass p-6 rounded-2xl space-y-4 font-tech text-[9px] tracking-wider text-zinc-400 relative">
+                        <span class="text-[8px] text-neonMint uppercase block mb-2 border-b border-white/5 pb-2">ORDER_CALIBRATOR_METRICS</span>
+                        <div class="flex justify-between"><span>BASE_K11S_SHOE</span> <span class="text-white">$180.00</span></div>
+                        <div class="flex justify-between"><span>MATERIAL_UPGRADE</span> <span id="custom-price-material" class="text-white">+$0.00</span></div>
+                        <div class="flex justify-between"><span>CUSTOM_PAINT_ACCENT</span> <span id="custom-price-color" class="text-white">+$0.00</span></div>
+                        <div class="h-px bg-white/5"></div>
+                        <div class="flex justify-between text-xs text-white"><span>ESTIMATED_TOTAL</span> <span id="custom-price-total" class="text-neonMint font-bold">$180.00</span></div>
+                    </div>
+
+                    <!-- Play checkout sound simulation -->
+                    <button onclick="simulateOrderCheckout()" class="w-full bg-neonMint hover:bg-white text-void font-tech font-bold py-5 rounded-2xl text-[9px] tracking-widest transition duration-300 flex items-center justify-center gap-2">
+                        <span>TRANSMIT_ORDER_COORDINATES</span> <i class="ph ph-shopping-cart text-base"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 6: THE HOVER-CYBER AI STUDIO & SYSTEM ARCHITECT -->
+    <section id="ai-studio" class="py-32 border-t border-neonMint/10 bg-void relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-24 space-y-4 reveal-on-scroll">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">05 // HOLOGRAPHIC_AI_LAB</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white mt-3">AI_LABS <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Studio.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    Consult Sassa's context-aware AI digital twin directly, or generate structured system software blueprints instantly inside your browser.
+                </p>
+            </div>
+
+            <!-- Console System Outer -->
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- COLUMN 1: AI Chat Assistant -->
+                <div class="lg:col-span-5 flex flex-col bg-void/50 border border-neonMint/10 rounded-[32px] overflow-hidden min-h-[550px] relative reveal-on-scroll">
+                    <div class="scanner-line"></div>
+                    
+                    <!-- Console Header -->
+                    <div class="bg-void border-b border-white/5 px-8 py-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="relative w-9 h-9 rounded-full overflow-hidden bg-neonMint/10 border border-neonMint/20 flex items-center justify-center">
+                                <i class="ph ph-sparkle text-neonMint text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-tech font-bold text-white tracking-widest">SASSA_TWIN_V1.1</h4>
+                                <span class="text-[8px] text-neonMint font-tech tracking-widest font-bold">CORE_LINK_STABLE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Config Input panel -->
+                    <div class="px-8 py-4 bg-void border-b border-white/5 flex flex-col gap-2">
+                        <div class="flex items-center justify-between text-[8px] font-tech text-zinc-500 tracking-wider">
+                            <span class="flex items-center gap-1.5"><i class="ph ph-key text-neonMint"></i> SECURE_TRAFFIC_TOKEN</span>
+                            <span>SANDBOX_ACTIVE</span>
+                        </div>
+                        <input type="password" id="custom-api-key" placeholder="Input Gemini API Key (Leave blank to use sandbox fallback)" class="w-full bg-void/80 border border-white/5 text-zinc-200 rounded-xl px-4 py-3 text-[10px] text-center focus:outline-none focus:border-neonMint transition-colors font-tech tracking-wider placeholder-zinc-700">
+                    </div>
+
+                    <!-- Messages Window -->
+                    <div id="chat-messages" class="flex-grow p-8 overflow-y-auto max-h-[320px] space-y-5 flex flex-col text-xs font-sans leading-relaxed">
+                        <div class="flex flex-col gap-1.5 max-w-[85%] self-start">
+                            <div class="bg-neonMint/5 text-zinc-300 py-3.5 px-4 rounded-2xl rounded-tl-none border border-neonMint/10">
+                                Sassa's Digital Twin linked. Query my core regarding academic timelines at IJSE, my design process, competitive athletics, or freelance scopes!
+                            </div>
+                            <span class="text-[8px] font-tech text-zinc-600 pl-2 tracking-widest">SYS_TWIN</span>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Chips -->
+                    <div class="px-6 py-3 bg-void border-t border-white/5 flex flex-wrap gap-2.5">
+                        <button onclick="sendQuickQuestion('Highlight your design toolchain')" class="bg-void border border-white/5 hover:border-neonMint hover:text-white text-[8px] font-tech tracking-widest text-zinc-400 px-3 py-2 rounded-xl transition">UX_TOOLCHAIN</button>
+                        <button onclick="sendQuickQuestion('How does volleyball control stress?')" class="bg-void border border-white/5 hover:border-neonMint hover:text-white text-[8px] font-tech tracking-widest text-zinc-400 px-3 py-2 rounded-xl transition">VOLLEYBALL_CORE</button>
+                        <button onclick="sendQuickQuestion('Review project availability')" class="bg-void border border-white/5 hover:border-neonMint hover:text-white text-[8px] font-tech tracking-widest text-zinc-400 px-3 py-2 rounded-xl transition">AVAILABILITY</button>
+                    </div>
+
+                    <!-- Input Console Form -->
+                    <form id="chat-form" class="p-4 bg-void border-t border-white/5 flex gap-2">
+                        <input type="text" id="chat-input" placeholder="Query active digital loop..." class="flex-grow bg-void border border-white/5 text-zinc-200 text-xs rounded-2xl px-5 py-4 focus:outline-none focus:border-neonMint transition-all font-sans placeholder-zinc-700" required>
+                        <button type="submit" id="chat-submit" class="bg-neonMint hover:bg-white text-void w-12 h-12 flex items-center justify-center rounded-2xl transition shadow-[0_0_15px_rgba(var(--primary-rgb),0.2)]">
+                            <i class="ph ph-paper-plane-right text-lg font-bold"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- COLUMN 2: AI Scope Project Planner -->
+                <div class="lg:col-span-7 flex flex-col bg-void/50 border border-neonMint/10 rounded-[32px] overflow-hidden min-h-[550px] relative reveal-on-scroll delay-150">
+                    <div class="scanner-line"></div>
+                    
+                    <!-- Console Header -->
+                    <div class="bg-void border-b border-white/5 px-8 py-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-neonPurple/10 flex items-center justify-center text-neonPurple border border-neonPurple/20">
+                                <i class="ph ph-blueprint text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] font-tech font-bold text-white tracking-widest">ARCHITECTURE_BLUEPRINT</h4>
+                                <p class="text-[8px] text-zinc-500 tracking-widest">FORMULATES FUNCTIONAL INTERFACE BLUEPRINTS</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulation Inputs -->
+                    <div class="p-8 bg-void/30 border-b border-white/5 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[8px] font-tech font-bold text-zinc-500 uppercase tracking-widest mb-2">TARGET_NICHE</label>
+                                <select id="blueprint-niche" class="w-full bg-void border border-white/5 rounded-xl px-4 py-3 text-zinc-300 text-xs focus:outline-none focus:border-neonMint font-sans">
+                                    <option value="Premium Streetwear Apparel Store">Streetwear Apparel Store</option>
+                                    <option value="Real-time Collaborative Social Dashboard">SaaS Social Dashboard</option>
+                                    <option value="Immersive Tourism Booking Application">Tourism Platform</option>
+                                    <option value="Advanced Education Management Portal">Education Core Portal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[8px] font-tech font-bold text-zinc-500 uppercase tracking-widest mb-2">VISUAL_STYLE</label>
+                                <select id="blueprint-aesthetic" class="w-full bg-void border border-white/5 rounded-xl px-4 py-3 text-zinc-300 text-xs focus:outline-none focus:border-neonMint font-sans">
+                                    <option value="Minimalist Glassmorphic Obsidian Design">Glassmorphic Cyber-Obsidian</option>
+                                    <option value="Bold High-contrast Typographical Swiss Grid">Bold Editorial Swiss Grid</option>
+                                    <option value="Cinematic Retro-vintage warm photographic layout">Cinematic Retro Warm</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[8px] font-tech font-bold text-zinc-500 uppercase tracking-widest mb-2">SPECIFIC_PRODUCT_FEATURES_BRIEF</label>
+                            <input type="text" id="blueprint-idea" placeholder="e.g. Elegant product view deck with animated grid selectors for premium boots" class="w-full bg-void border border-white/5 rounded-xl px-5 py-4 text-zinc-200 text-xs focus:outline-none focus:border-neonMint transition-all font-sans placeholder-zinc-700" required>
+                        </div>
+
+                        <button onclick="architectProjectBrief()" id="blueprint-btn" class="w-full bg-neonPurple hover:bg-neonMint hover:text-void text-white font-tech py-4 px-6 rounded-xl text-[10px] tracking-wider flex items-center justify-center gap-2.5 transition duration-300">
+                            <span>GENERATE_ROADMAP_COORDINATE</span>
+                            <i class="ph ph-magic-wand text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Double Column Output Window (Left Text, Right Visual Mock) -->
+                    <div class="flex-grow grid md:grid-cols-12 gap-6 p-8 bg-void/50 min-h-[300px]" id="blueprint-output-window">
+                        <!-- Empty state -->
+                        <div class="col-span-12 flex flex-col items-center justify-center h-full text-center text-zinc-600 space-y-4" id="blueprint-empty-view">
+                            <i class="ph ph-cpu text-4xl text-zinc-800"></i>
+                            <p class="text-[10px] font-tech tracking-wider max-w-xs">Awaiting structural compiling arguments... input specifications above to execute blueprinting parameters.</p>
+                        </div>
+
+                        <!-- Generated blueprint text sheet (Left 7 Columns) -->
+                        <div class="hidden md:col-span-7 text-xs space-y-5 text-zinc-300 leading-relaxed font-sans overflow-y-auto max-h-[300px]" id="blueprint-rendered-area">
+                            <!-- Populated dynamically via Gemini -->
+                        </div>
+
+                        <!-- Generated canvas mockup schematic (Right 5 Columns) -->
+                        <div class="hidden md:col-span-5 border border-white/5 rounded-2xl bg-void p-5 flex flex-col justify-between overflow-hidden relative" id="blueprint-canvas-mock">
+                            <div class="flex items-center justify-between text-[7px] font-tech text-neonMint tracking-wider mb-2">
+                                <span>UX_LAYOUT_BLUEPRINT</span>
+                                <span>CANVAS // 01</span>
+                            </div>
+                            
+                            <!-- Dynamic canvas drawings -->
+                            <div class="flex-grow border border-dashed border-white/10 rounded-xl relative flex flex-col justify-center items-center overflow-hidden p-4 min-h-[180px]" id="blueprint-sketchpad">
+                                <div class="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] bg-[size:16px_16px]"></div>
+                                <!-- Canvas layers injected by Javascript -->
+                                <div class="text-[8px] font-tech text-zinc-700 uppercase tracking-[0.2em]" id="canvas-blank-text">Awaiting Vector Arguments</div>
+                            </div>
+
+                            <span class="text-[7px] font-tech text-zinc-500 tracking-widest mt-2">DPI_RATIO // 300_RETINA_SCROLL</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 7: ACADEMIC ASSIGNMENTS -->
+    <section id="academic-section" class="py-32 bg-void relative z-10 border-t border-neonMint/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-24 space-y-4 reveal-on-scroll">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">06 // CURRICULUM_LOGS</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white mt-3">ACADEMIC <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Trajectory.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    A rigorous compilation of structured tasks demonstrating expert integration across CSS animations, logical frameworks, and spatial templates.
+                </p>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Assignment 1 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-neonMint/5 flex items-center justify-center text-neonMint text-2xl border border-neonMint/20">
+                            <i class="ph ph-figma-logo"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">High-Fidelity Portfolio Design</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Interactive layout systems mapping the visual user journey designed cleanly inside Figma frames.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://www.figma.com/design/DZEIqeQLWPkYrDLcR4rwl1/portfolio?node-id=0-1&node-type=canvas&t=riUSfKyiJ3hzzJSX-0" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">VIEW_FRAME</a>
+                        <a href="https://docs.google.com/document/d/1lmSuoAbONRoFhr-ohttFG4ruPayalqBzlMo9dmway2c/edit?tab=t.0" target="_blank" class="border border-white/5 hover:border-neonMint text-zinc-300 px-4 py-3 rounded-xl transition">DETAILS</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 2 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll delay-100">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-neonPurple/5 flex items-center justify-center text-neonPurple text-2xl border border-neonPurple/20">
+                            <i class="ph ph-layout"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">Semantic Layout Grid</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Strict responsive HTML grid components constructed to adapt systematically on mobile cellular devices.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://github.com/sehansassara/myPortfolio" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">SOURCE_CODE</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 3 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll delay-200">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/5 flex items-center justify-center text-cyan-400 text-2xl border border-cyan-500/20">
+                            <i class="ph ph-grid-four"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">CSS Float Coordinates</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Evaluating static CSS grids, complex floats, and nested elements parameters.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://github.com/sehansassara/Assignment-3" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">SOURCE_CODE</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 4 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/5 flex items-center justify-center text-emerald-400 text-2xl border border-emerald-500/20">
+                            <i class="ph ph-wave-sine"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">Motion Transitions</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Custom CSS cubic-bezier curves compiled to render smooth layout changes without layout shifts.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://github.com/sehansassara/Assignment-3" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">SOURCE_CODE</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 5 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll delay-100">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500/5 flex items-center justify-center text-orange-400 text-2xl border border-orange-500/20">
+                            <i class="ph ph-textbox"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">Interactive Details Hover</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Configuring fast JavaScript mouse coordinates to render glowing data descriptors dynamically.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://github.com/sehansassara/Assignment-7" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">SOURCE_CODE</a>
+                    </div>
+                </div>
+
+                <!-- Assignment 6 -->
+                <div class="cyber-glass p-8 rounded-[28px] space-y-6 flex flex-col justify-between reveal-on-scroll delay-200">
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-neonMint/5 flex items-center justify-center text-neonMint text-2xl border border-neonMint/20">
+                            <i class="ph ph-calculator"></i>
+                        </div>
+                        <h4 class="text-base font-tech font-bold text-white tracking-tight">Mathematical JS Engine</h4>
+                        <p class="text-zinc-400 text-xs font-sans font-light leading-relaxed">Interactive console and custom UI components computing formulas and algorithmic weights.</p>
+                    </div>
+                    <div class="flex gap-3 font-tech text-[8px] tracking-wider pt-4">
+                        <a href="https://github.com/sehansassara/Calculator" target="_blank" class="bg-white text-void font-bold px-4 py-3 rounded-xl transition hover:bg-neonMint">SOURCE_CODE</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 8: PROFILE IMMERSIVE GALLERY -->
+    <section id="gallery-section" class="py-32 bg-void relative z-10 border-t border-neonMint/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-24 space-y-4 reveal-on-scroll">
+                <span class="text-[10px] font-tech tracking-[0.4em] text-neonMint">07 // VISUAL_ARCHIVE</span>
+                <h2 class="text-3xl md:text-5xl font-black font-tech tracking-tight text-white mt-3">SPATIAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonMint to-neonPurple italic font-serif capitalize">Moments.</span></h2>
+                <p class="text-zinc-500 text-xs font-sans tracking-wide font-light leading-relaxed">
+                    Interactive diagnostic visual moments capturing active divisional championship sports, studio designs, and system architectures.
+                </p>
+            </div>
+
+            <!-- Dynamic Accordion Grid (Responsive Flex-box Desktop -> Block Mobile) -->
+            <div class="flex flex-col md:flex-row gap-5 w-full min-h-[500px] reveal-on-scroll" id="interactive-gallery-accordion">
+                <!-- Item 1 -->
+                <div class="expandable-card active-card group relative overflow-hidden rounded-[28px] cursor-pointer transition-all duration-[0.8s] cubic-bezier(0.16,1,0.3,1) flex-1 h-[200px] md:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&q=80&w=800" alt="Volleyball spike" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 md:group-[.active-card]:opacity-100 transition-opacity duration-300">
+                        <span class="text-neonMint font-tech text-[8px] tracking-widest mb-1">01 // ATHLETIC_STRENGTH</span>
+                        <h4 class="text-2xl font-tech font-bold text-white tracking-tight">Volleyball Championship</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="expandable-card group relative overflow-hidden rounded-[28px] cursor-pointer transition-all duration-[0.8s] cubic-bezier(0.16,1,0.3,1) flex-1 h-[200px] md:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800" alt="Workspace development" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 md:group-[.active-card]:opacity-100 transition-opacity duration-300">
+                        <span class="text-neonMint font-tech text-[8px] tracking-widest mb-1">02 // DESIGN_WORKSPACE</span>
+                        <h4 class="text-2xl font-tech font-bold text-white tracking-tight">Tactical Designing Studio</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="expandable-card group relative overflow-hidden rounded-[28px] cursor-pointer transition-all duration-[0.8s] cubic-bezier(0.16,1,0.3,1) flex-1 h-[200px] md:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=800" alt="Blueprint details" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 md:group-[.active-card]:opacity-100 transition-opacity duration-300">
+                        <span class="text-neonMint font-tech text-[8px] tracking-widest mb-1">03 // Figma_WIREFRAMING</span>
+                        <h4 class="text-2xl font-tech font-bold text-white tracking-tight">Holographic Grid Wireframe</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="expandable-card group relative overflow-hidden rounded-[28px] cursor-pointer transition-all duration-[0.8s] cubic-bezier(0.16,1,0.3,1) flex-1 h-[200px] md:h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="Innovesta Presentation" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent flex flex-col justify-end p-10 opacity-0 group-hover:opacity-100 md:group-[.active-card]:opacity-100 transition-opacity duration-300">
+                        <span class="text-neonMint font-tech text-[8px] tracking-widest mb-1">04 // INNOVATION_CORE</span>
+                        <h4 class="text-2xl font-tech font-bold text-white tracking-tight">IJSE Innovesta Showcase</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT TRANSMISSION FORM -->
+    <section id="contact-section" class="py-32 bg-obsidian relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            
+            <div class="grid lg:grid-cols-12 gap-16 items-start">
+                
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-[11px] font-bold tracking-[0.3em] text-accent-500 uppercase">GET IN TOUCH</span>
+                        <h2 class="text-4xl md:text-5xl font-black tracking-tight text-white mt-2">Let's build <span class="font-serif italic font-light text-zinc-400">together.</span></h2>
+                    </div>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                        Looking to create a custom layered application, redesign a workspace dashboard, or review wireframe metrics? Hit my coordinate terminals instantly.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Detail -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-zinc-950/80 border border-white/5 flex items-center justify-center text-accent-400">
+                                <i class="ph ph-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Transmit Mail</p>
+                                <a href="mailto:sehansassara2002@gmail.com" class="text-sm font-medium text-white hover:text-accent-500 transition">sehansassara2002@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Detail -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-zinc-950/80 border border-white/5 flex items-center justify-center text-accent-400">
+                                <i class="ph ph-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Call Directly</p>
+                                <a href="tel:+94788453492" class="text-sm font-medium text-white hover:text-accent-500 transition">+(94) 78 845 3492</a>
+                            </div>
+                        </div>
+
+                        <!-- Detail -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-zinc-950/80 border border-white/5 flex items-center justify-center text-accent-400">
+                                <i class="ph ph-map-pin text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Hometown Base</p>
+                                <span class="text-sm font-medium text-white">Raththahena, Hiriwadunna, Sri Lanka</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="lg:col-span-7 premium-card p-8 md:p-12 rounded-3xl relative">
+                    <form id="contact-form" class="space-y-6" method="POST">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2.5">Your Name</label>
+                                <input type="text" id="contact-name" name="name" placeholder="E.g. Elon Musk" class="w-full bg-zinc-950 border border-white/5 rounded-2xl px-5 py-4 text-zinc-200 text-xs md:text-sm focus:outline-none focus:border-accent-500 transition-colors" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2.5">Email Coordinate</label>
+                                <input type="email" id="contact-email" name="email" placeholder="E.g. contact@domain.com" class="w-full bg-zinc-950 border border-white/5 rounded-2xl px-5 py-4 text-zinc-200 text-xs md:text-sm focus:outline-none focus:border-accent-500 transition-colors" required>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="contact-from-name" name="from_name" value="">
+                        <input type="hidden" id="contact-to-name" name="to_name" value="Sehan Sassara">
+                        <input type="hidden" id="contact-reply-to" name="reply_to" value="">
+                        <div>
+                            <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2.5">Project Title</label>
+                            <input type="text" id="contact-project" name="project" placeholder="E.g. Brand refresh, app UI, admin dashboard" class="w-full bg-zinc-950 border border-white/5 rounded-2xl px-5 py-4 text-zinc-200 text-xs md:text-sm focus:outline-none focus:border-accent-500 transition-colors" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2.5">Tell Me About Your Project Needs</label>
+                            <textarea id="contact-message" name="message" rows="5" placeholder="Outline details of the interface, logic architecture, or design metrics we are analyzing..." class="w-full bg-zinc-950 border border-white/5 rounded-2xl px-5 py-4 text-zinc-200 text-xs md:text-sm focus:outline-none focus:border-accent-500 transition-colors resize-none" required></textarea>
+                        </div>
+
+                        <button type="submit" id="contact-submit" class="w-full bg-white hover:bg-zinc-200 text-black font-bold py-4 rounded-2xl text-xs uppercase tracking-widest transition duration-300 hover:scale-[1.01] flex items-center justify-center gap-2">
+                            <span>Submit Signal</span> <i class="ph ph-paper-plane-tilt text-sm font-bold"></i>
+                        </button>
+
+                        <div id="contact-success" class="hidden bg-accent-500/10 border border-accent-500/20 text-accent-400 rounded-2xl p-4 text-center text-xs">
+                            <i class="ph ph-check-circle align-middle mr-1.5 text-base"></i> Signal received successfully! Sassa will contact your coordinates shortly.
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- CASE STUDY DETAIL SLIDING SHEET -->
+    <div id="case-study-sheet" class="hidden fixed inset-y-0 right-0 w-full sm:w-2/3 lg:w-1/2 bg-void/95 border-l border-neonMint/10 z-[100] slide-sheet overflow-y-auto">
+        <div class="scanner-line"></div>
+        
+        <!-- Header -->
+        <div class="sticky top-0 bg-void/80 backdrop-blur-xl border-b border-neonMint/10 px-8 py-6 flex items-center justify-between z-10">
+            <div>
+                <span class="text-[8px] font-tech tracking-widest text-neonMint uppercase" id="sheet-project-niche">Category</span>
+                <h2 class="text-xl font-tech font-bold text-white mt-1 tracking-tight">Case Study</h2>
+            </div>
+            <button onclick="closeCaseStudy()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-neonMint/10 border border-white/10 hover:border-neonMint flex items-center justify-center text-zinc-400 hover:text-neonMint transition">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="px-8 py-12 space-y-8 relative z-10">
+            <div id="sheet-case-content" class="space-y-6 text-zinc-300">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Footer CTA -->
+            <div class="flex gap-4 pt-8 border-t border-white/5">
+                <a id="sheet-github-btn" href="#" target="_blank" class="flex-1 bg-neonMint hover:bg-white text-void font-tech font-bold py-4 rounded-2xl text-sm flex items-center justify-center gap-2 transition">
+                    <i class="ph ph-github-logo text-lg"></i> VIEW_SOURCE
+                </a>
+                <button onclick="closeCaseStudy()" class="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-neonMint text-zinc-300 font-tech font-bold py-4 rounded-2xl text-sm transition">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay backdrop for case study sheet -->
+    <div id="case-study-backdrop" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[99]" onclick="closeCaseStudy()"></div>
+
+<!-- Global Footer -->
+    <footer class="py-16 border-t border-white/5 bg-void text-zinc-600 text-xs text-center font-sans tracking-wide">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="text-left space-y-2">
+                <p class="font-tech text-[8px] tracking-widest text-zinc-400">&copy; 2026 SEHAN SASSARA. ALL CORE LOGIC AND SPATIAL FRAMEWORKS REGISTERED.</p>
+                <p class="text-zinc-700 text-[10px]">Aesthetic immersive layouts built with rigorous computer science execution.</p>
+            </div>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 rounded-full border border-white/5 hover:border-neonMint flex items-center justify-center text-zinc-500 hover:text-neonMint transition duration-300 shadow-[0_0_15px_rgba(var(--primary-rgb),0.05)]">
+                <i class="ph ph-arrow-up text-lg"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // --- 1. COGNITIVE SYNTH AUDIO SYSTEM (WEB AUDIO API) ---
+        let audioCtx = null;
+        let isMuted = true;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMuteState() {
+            initAudioContext();
+            isMuted = !isMuted;
+            const icon = document.getElementById('sonic-toggle-icon');
+            if (isMuted) {
+                icon.className = "ph ph-speaker-slash text-base";
+                document.getElementById('sonic-hud-toggle').classList.remove('border-neonMint', 'text-neonMint');
+            } else {
+                icon.className = "ph ph-speaker-high text-base";
+                document.getElementById('sonic-hud-toggle').classList.add('border-neonMint', 'text-neonMint');
+                playSynthTone(587.33, 'sine', 0.1, 0.08); // High key confirmation beep
+            }
+        }
+
+        function playSynthTone(frequency, type = 'sine', duration = 0.08, gainVal = 0.05) {
+            if (isMuted || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                // Exponential decay to prevent audible pops
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.debug('Synth thread busy', e);
+            }
+        }
+
+        // Attach audio hovers to all interactive controls
+        function configureInteractiveAudioEffects() {
+            const interactives = document.querySelectorAll('button, a, input, select, .expandable-card');
+            interactives.forEach(elem => {
+                elem.addEventListener('mouseenter', () => {
+                    playSynthTone(880, 'sine', 0.03, 0.015); // Delicate system click
+                });
+                elem.addEventListener('click', () => {
+                    playSynthTone(330, 'triangle', 0.12, 0.03); // Solid selection confirmation
+                });
+            });
+        }
+
+        // --- 2. HOLOGRAPHIC THEME RE-CALIBRATOR ENGINE ---
+        const CoreThemeMatrix = {
+            'mint': { primary: '#2cfcda', secondary: '#8b5cf6', prgb: '44, 252, 218', srgb: '139, 92, 246', hex: 0x2cfcda },
+            'amber': { primary: '#fbbf24', secondary: '#f97316', prgb: '251, 191, 36', srgb: '249, 115, 22', hex: 0xfbbf24 },
+            'pink': { primary: '#ec4899', secondary: '#3b82f6', prgb: '236, 72, 153', srgb: '59, 130, 246', hex: 0xec4899 },
+            'cyan': { primary: '#22d3ee', secondary: '#10b981', prgb: '34, 211, 238', srgb: '16, 185, 129', hex: 0x22d3ee }
+        };
+
+        function calibrateAccentTheme(themeKey) {
+            const config = CoreThemeMatrix[themeKey];
+            if (!config) return;
+
+            // Trigger visual sweep audio tone
+            playSynthTone(440, 'triangle', 0.3, 0.04);
+            setTimeout(() => playSynthTone(659.25, 'sine', 0.15, 0.04), 80);
+
+            // Mutate document styles
+            document.documentElement.style.setProperty('--primary-color', config.primary);
+            document.documentElement.style.setProperty('--primary-rgb', config.prgb);
+            document.documentElement.style.setProperty('--secondary-color', config.secondary);
+            document.documentElement.style.setProperty('--secondary-rgb', config.srgb);
+
+            // Update ThreeJS material properties
+            if (pMaterial) {
+                pMaterial.color.setHex(config.hex);
+            }
+
+            // Highlighting configured option
+            document.getElementById('hud-calibrator-panel').querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('border-neonMint', 'bg-neonMint/5');
+            });
+            event.currentTarget.classList.add('border-neonMint', 'bg-neonMint/5');
+        }
+
+        function toggleHUDCalibrator() {
+            initAudioContext();
+            const panel = document.getElementById('hud-calibrator-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        // --- 3. SCROLL-DRIVEN GENERAL HANDLERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            configureInteractiveAudioEffects();
+            const progress = document.getElementById('scroll-progress-bar');
+            
+            // Intersection Observer for smooth cascading reveals
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        // Play soft sweep on new sections appearing
+                        if (entry.target.tagName === 'SECTION') {
+                            playSynthTone(220, 'sine', 0.2, 0.005);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Floating Navigation Highlighting
+            const sections = document.querySelectorAll('section[id]');
+            const dots = {
+                'hero-section': document.getElementById('coord-dot-hero'),
+                'about-section': document.getElementById('coord-dot-about'),
+                'skills-section': document.getElementById('coord-dot-skills'),
+                'storyline-journey': document.getElementById('coord-dot-storyline'),
+                'projects-section': document.getElementById('coord-dot-projects'),
+                'k11s-sandbox': document.getElementById('coord-dot-sandbox'),
+                'ai-studio': document.getElementById('coord-dot-ai'),
+                'contact-section': document.getElementById('coord-dot-contact')
+            };
+
+            // STORYLINE TRIGGER POINTS DEFINITIONS
+            const storyStepNodes = document.querySelectorAll('.story-reveal-card');
+            const storyAnimatedLine = document.getElementById('story-animated-svg-line');
+            const storyJourneySection = document.getElementById('storyline-journey');
+
+            window.addEventListener('scroll', () => {
+                const scrolledPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                if (progress) progress.style.width = `${scrolledPercent}%`;
+
+                // Scroll Segment Checking
+                let currentSecId = "";
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 120;
+                    const height = sec.offsetHeight;
+                    if (window.scrollY >= top && window.scrollY < top + height) {
+                        currentSecId = sec.getAttribute('id');
+                    }
+                });
+
+                Object.keys(dots).forEach(key => {
+                    if (dots[key]) {
+                        if (key === currentSecId) {
+                            dots[key].classList.add('active');
+                        } else {
+                            dots[key].classList.remove('active');
+                        }
+                    }
+                });
+
+                // --- SCROLLYTELLING ANIMATION SYSTEM ---
+                if (storyJourneySection) {
+                    const sectionRect = storyJourneySection.getBoundingClientRect();
+                    const sectionHeight = storyJourneySection.offsetHeight;
+                    const viewportHeight = window.innerHeight;
+
+                    // Calculate how much of the Storyline section has scrolled through the center of viewport
+                    const sectionScrollTop = -sectionRect.top + (viewportHeight / 2);
+                    let relativeProgress = sectionScrollTop / (sectionHeight - (viewportHeight / 2));
+                    relativeProgress = Math.max(0, Math.min(1, relativeProgress));
+
+                    // Animate the SVG Drawing Path Line
+                    if (storyAnimatedLine) {
+                        storyAnimatedLine.setAttribute('y2', `${relativeProgress * 100}%`);
+                    }
+
+                    // Dynamically activate and highlight story cards & milestones based on vertical thresholds
+                    storyStepNodes.forEach((node, idx) => {
+                        const nodeRect = node.getBoundingClientRect();
+                        const nodeCenterY = nodeRect.top + (nodeRect.height / 2);
+
+                        // If item crosses the mid-point of viewport, trigger its active state
+                        if (nodeCenterY < viewportHeight * 0.75) {
+                            if (!node.classList.contains('story-active')) {
+                                playSynthTone(523.25 + (idx * 100), 'sine', 0.1, 0.01); // Scale cascade
+                            }
+                            node.classList.add('story-active');
+                            const milestone = document.getElementById(`milestone-${idx}`);
+                            if (milestone) milestone.classList.add('active');
+
+                            const stepDot = document.getElementById(`story-step-${idx}`);
+                            const stepLabel = document.getElementById(`label-step-${idx}`);
+                            if (stepDot) stepDot.className = "w-2.5 h-2.5 rounded-full bg-neonMint transition-colors";
+                            if (stepLabel) stepLabel.className = "text-neonMint font-semibold transition-all";
+
+                            // Dynamic modification to ThreeJS Particle Speed depending on Story Beats
+                            if (pMaterial) {
+                                if (idx === 2) { // Volleyball active state -> Faster, energetic particle speed
+                                    pMaterial.color.setHex(0x8b5cf6); // Swells to Purple
+                                    if (particles) particles.rotation.y += 0.01;
+                                } else {
+                                    pMaterial.color.setHex(0x2cfcda); // Swells back to Mint
+                                }
+                            }
+                        } else {
+                            node.classList.remove('story-active');
+                            const milestone = document.getElementById(`milestone-${idx}`);
+                            if (milestone) milestone.classList.remove('active');
+
+                            const stepDot = document.getElementById(`story-step-${idx}`);
+                            const stepLabel = document.getElementById(`label-step-${idx}`);
+                            if (stepDot) stepDot.className = "w-1.5 h-1.5 rounded-full bg-zinc-800 transition-colors";
+                            if (stepLabel) stepLabel.className = "text-zinc-600 transition-all";
+                        }
+                    });
+                }
+            }, { passive: true });
+        });
+
+        // --- 4. DYNAMIC SYSTEM CLOCK RUNTIME ---
+        function updateClock() {
+            const clockEl = document.getElementById('digital-clock');
+            if(!clockEl) return;
+            const now = new Date();
+            const hours = String(now.getUTCHours()).padStart(2, '0');
+            const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+            const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+            clockEl.innerHTML = `UTC_TIME // ${hours}:${minutes}:${seconds} <span class="tech-blink text-neonMint">_</span>`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- 5. CURSOR TRAIL GLOW TRACKING EFFECT ---
+        window.addEventListener('mousemove', (e) => {
+            const overlay = document.getElementById('glowing-overlay');
+            if(overlay) {
+                const x = (e.clientX / window.innerWidth) * 100;
+                const y = (e.clientY / window.innerHeight) * 100;
+                overlay.style.setProperty('--mouse-x', `${x}%`);
+                overlay.style.setProperty('--mouse-y', `${y}%`);
+            }
+        });
+
+        // --- 6. THREE.JS 3D GRAVITATIONAL PARTICLE GALAXY VORTEX WITH GRAVITY WELLS ---
+        let scene, camera, renderer, particles, pMaterial;
+        const particleCount = 1800;
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+        
+        let targetScrollY = 0;
+        let currentScrollY = 0;
+
+        // Gravitational click dynamics variables
+        let isAttracting = false;
+        const attractionPoint = new THREE.Vector3();
+        const initialPositions = []; // Store baseline coordinates for restoring layout positions
+
+        function initThreeGalaxy() {
+            const container = document.getElementById('interactive-galaxy-container');
+            if(!container) return;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.z = 30;
+
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const scales = new Float32Array(particleCount);
+
+            // Populate coordinates mathematically as a rotating vortex spiral
+            for (let i = 0; i < particleCount; i++) {
+                const angle = i * 0.12;
+                const radius = Math.pow(i / particleCount, 0.5) * 20;
+                const randomX = (Math.random() - 0.5) * 1.5;
+                const randomY = (Math.random() - 0.5) * 1.5;
+                const randomZ = (Math.random() - 0.5) * 1.5;
+
+                positions[i * 3] = Math.cos(angle) * radius + randomX;
+                positions[i * 3 + 1] = Math.sin(angle) * radius + randomY;
+                positions[i * 3 + 2] = (radius * 0.25) + randomZ;
+
+                scales[i] = Math.random() * 2.5 + 0.5;
+
+                // Cache original particle parameters for attraction calculations
+                initialPositions.push({
+                    x: positions[i * 3],
+                    y: positions[i * 3 + 1],
+                    z: positions[i * 3 + 2],
+                    angle: angle,
+                    radius: radius
+                });
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            pMaterial = new THREE.PointsMaterial({
+                color: 0x2cfcda,
+                size: 0.04, 
+                transparent: true,
+                opacity: 0.35, 
+                blending: THREE.AdditiveBlending
+            });
+
+            particles = new THREE.Points(geometry, pMaterial);
+            scene.add(particles);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                targetX = (e.clientX - window.innerWidth / 2) * 0.005;
+                targetY = (e.clientY - window.innerHeight / 2) * 0.005;
+
+                // Update gravity point projection
+                if (isAttracting) {
+                    const vector = new THREE.Vector3(
+                        (e.clientX / window.innerWidth) * 2 - 1,
+                        -(e.clientY / window.innerHeight) * 2 + 1,
+                        0.5
+                    );
+                    vector.unproject(camera);
+                    const dir = vector.sub(camera.position).normalize();
+                    const distance = -camera.position.z / dir.z;
+                    attractionPoint.copy(camera.position).add(dir.multiplyScalar(distance));
+                }
+            });
+
+            // Activate Particle Gravity Well on mouse down
+            window.addEventListener('mousedown', (e) => {
+                isAttracting = true;
+                playSynthTone(110, 'triangle', 0.4, 0.04); // Deep click attract sound
+                const vector = new THREE.Vector3(
+                    (e.clientX / window.innerWidth) * 2 - 1,
+                    -(e.clientY / window.innerHeight) * 2 + 1,
+                    0.5
+                );
+                vector.unproject(camera);
+                const dir = vector.sub(camera.position).normalize();
+                const distance = -camera.position.z / dir.z;
+                attractionPoint.copy(camera.position).add(dir.multiplyScalar(distance));
+            });
+
+            window.addEventListener('mouseup', () => {
+                isAttracting = false;
+            });
+
+            window.addEventListener('scroll', () => {
+                targetScrollY = window.scrollY;
+            }, { passive: true });
+
+            // Touch support for gravity attractor
+            let startTouchX = 0, startTouchY = 0;
+            window.addEventListener('touchstart', (e) => {
+                startTouchX = e.touches[0].clientX;
+                startTouchY = e.touches[0].clientY;
+                isAttracting = true;
+                playSynthTone(110, 'triangle', 0.4, 0.04);
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                const dX = e.touches[0].clientX - startTouchX;
+                const dY = e.touches[0].clientY - startTouchY;
+                targetX += dX * 0.0005;
+                targetY += dY * 0.0005;
+
+                const vector = new THREE.Vector3(
+                    (e.touches[0].clientX / window.innerWidth) * 2 - 1,
+                    -(e.touches[0].clientY / window.innerHeight) * 2 + 1,
+                    0.5
+                );
+                vector.unproject(camera);
+                const dir = vector.sub(camera.position).normalize();
+                const distance = -camera.position.z / dir.z;
+                attractionPoint.copy(camera.position).add(dir.multiplyScalar(distance));
+            }, { passive: true });
+
+            window.addEventListener('touchend', () => {
+                isAttracting = false;
+            }, { passive: true });
+
+            const clock = new THREE.Clock();
+
+            function animateLoop() {
+                requestAnimationFrame(animateLoop);
+                const elapsed = clock.getElapsedTime();
+
+                currentScrollY += (targetScrollY - currentScrollY) * 0.06;
+
+                // Baseline rotational kinetics
+                particles.rotation.z = elapsed * 0.02 + currentScrollY * 0.0004;
+                particles.rotation.y = elapsed * 0.01 + currentScrollY * 0.0002;
+
+                camera.position.y = -currentScrollY * 0.012;
+                camera.position.z = 30 + (currentScrollY * 0.005);
+
+                mouseX += (targetX - mouseX) * 0.05;
+                mouseY += (targetY - mouseY) * 0.05;
+                particles.rotation.x = mouseY * 0.15;
+                particles.rotation.y += mouseX * 0.15;
+
+                // Update particle positions dynamically based on attraction point
+                const positions = particles.geometry.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    const index = i * 3;
+                    const initPos = initialPositions[i];
+
+                    let destX = initPos.x;
+                    let destY = initPos.y;
+                    let destZ = initPos.z;
+
+                    if (isAttracting) {
+                        const dx = attractionPoint.x - positions[index];
+                        const dy = attractionPoint.y - positions[index + 1];
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        // If particle is close to the gravity well, pull it closer
+                        if (dist < 18) {
+                            const force = (18 - dist) * 0.05;
+                            destX = positions[index] + dx * force;
+                            destY = positions[index + 1] + dy * force;
+                        }
+                    }
+
+                    // Smooth restoration transition back to normal orbits
+                    positions[index] += (destX - positions[index]) * 0.04;
+                    positions[index + 1] += (destY - positions[index + 1]) * 0.04;
+                    positions[index + 2] += (destZ - positions[index + 2]) * 0.04;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+
+                renderer.render(scene, camera);
+            }
+
+            animateLoop();
+        }
+
+        window.onload = function() {
+            initThreeGalaxy();
+        }
+
+        // --- 7. EXPERTISE DIAGNOSTIC SWITCHING CORE ---
+        const DiagnosticsData = {
+            'ux': {
+                title: "UI/UX Figma Spatial Design",
+                percent: "92%",
+                des: "Constructing advanced design systems, visual hierarchies, semantic design grids, and comprehensive high-fidelity templates inside Figma interfaces. Ensuring consistent visual architectures before pushing code parameters.",
+                p1Label: "DESIGN_ACCURACY",
+                p1Val: "95%",
+                p1Bar: "95%",
+                p2Label: "PROTOTYPING_SPEED",
+                p2Val: "88%",
+                p2Bar: "88%",
+                log: "Figma spatial workspace assets compiled successfully"
+            },
+            'java': {
+                title: "Java Layered MVC Logic",
+                percent: "85%",
+                des: "Developing clean procedural backend algorithms implementing standard Model-View-Controller patterns and modular service/repository layer divisions. Managing direct relational schema parameters smoothly.",
+                p1Label: "ARCHITECTURE_CLEANLINESS",
+                p1Val: "88%",
+                p1Bar: "88%",
+                p2Label: "TRANSACTION_SPEED",
+                p2Val: "82%",
+                p2Bar: "82%",
+                log: "Java MVC repository components verified on local threads"
+            },
+            'web': {
+                title: "Responsive Frontend Integration",
+                percent: "90%",
+                des: "Synthesizing visual templates directly into lightweight responsive HTML grids, utilizing Tailwind CSS structures, custom animation curves, and direct event listeners without loading delays.",
+                p1Label: "MOBILE_RESPONSIVENESS",
+                p1Val: "96%",
+                p1Bar: "96%",
+                p2Label: "MICRO_INTERACTIONS",
+                p2Val: "90%",
+                p2Bar: "90%",
+                log: "Tailwind responsive viewport frames validated"
+            }
+        };
+
+        function switchDiagnostic(key) {
+            const data = DiagnosticsData[key];
+            if(!data) return;
+
+            ['ux', 'java', 'web'].forEach(k => {
+                const btn = document.getElementById(`diag-btn-${k}`);
+                if (btn) {
+                    if (k === key) {
+                        btn.className = "w-full text-left bg-neonMint/5 border border-neonMint/20 hover:border-neonMint hover:bg-neonMint/10 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                        btn.querySelector('span').className = "text-xs font-tech tracking-widest text-white";
+                        btn.querySelector('i').className = `${btn.querySelector('i').className.split(' ')[0]} text-neonMint text-lg`;
+                    } else {
+                        btn.className = "w-full text-left bg-void border border-white/5 hover:border-neonMint hover:bg-neonMint/10 p-5 rounded-2xl flex items-center justify-between transition-all duration-300";
+                        btn.querySelector('span').className = "text-xs font-tech tracking-widest text-zinc-400";
+                        btn.querySelector('i').className = `${btn.querySelector('i').className.split(' ')[0]} text-zinc-400 text-lg`;
+                    }
+                }
+            });
+
+            document.getElementById('diag-scope-title').textContent = data.title;
+            document.getElementById('diag-scope-percent').textContent = `ACTIVE_METRIC // ${data.percent}`;
+            document.getElementById('diag-core-percent').textContent = data.percent;
+            document.getElementById('diag-scope-des').textContent = data.des;
+
+            document.getElementById('param-val-1').textContent = data.p1Val;
+            document.getElementById('param-bar-1').style.width = data.p1Bar;
+            document.getElementById('param-val-2').textContent = data.p2Val;
+            document.getElementById('param-bar-2').style.width = data.p2Bar;
+
+            document.getElementById('diag-log-line').textContent = `TRACE_LOGS // ${data.log}`;
+        }
+
+        // --- 8. MOBILE NAVIGATION MENU ---
+        const menuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if(menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // --- 9. RESPONSIVE PROJECT CAROUSEL SLIDER ENGINE ---
+        const carousel = document.getElementById('projects-carousel');
+        const prevBtn = document.getElementById('prev-project-btn');
+        const nextBtn = document.getElementById('next-project-btn');
+        let currentPos = 0;
+
+        if(carousel && prevBtn && nextBtn) {
+            const getStepWidth = () => {
+                const firstCard = carousel.firstElementChild;
+                return firstCard ? firstCard.offsetWidth + 24 : 320;
+            };
+
+            const slideCarouselRight = () => {
+                const maxTranslateWidth = carousel.scrollWidth - carousel.parentElement.offsetWidth;
+                if(Math.abs(currentPos) < maxTranslateWidth) {
+                    currentPos -= getStepWidth();
+                    if(Math.abs(currentPos) > maxTranslateWidth) currentPos = -maxTranslateWidth;
+                    carousel.style.transform = `translate3d(${currentPos}px, 0, 0)`;
+                }
+            };
+
+            const slideCarouselLeft = () => {
+                if(currentPos < 0) {
+                    currentPos += getStepWidth();
+                    if(currentPos > 0) currentPos = 0;
+                    carousel.style.transform = `translate3d(${currentPos}px, 0, 0)`;
+                }
+            };
+
+            nextBtn.addEventListener('click', slideCarouselRight);
+            prevBtn.addEventListener('click', slideCarouselLeft);
+
+            let touchStartCoordinate = 0;
+            carousel.addEventListener('touchstart', (e) => {
+                touchStartCoordinate = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                const touchEndCoordinate = e.changedTouches[0].screenX;
+                const distanceVal = touchStartCoordinate - touchEndCoordinate;
+                if(Math.abs(distanceVal) > 50) {
+                    if (distanceVal > 0) slideCarouselRight();
+                    else slideCarouselLeft();
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                currentPos = 0;
+                carousel.style.transform = 'translate3d(0, 0, 0)';
+            });
+        }
+
+        // --- 9.5. K11S INTERACTIVE SNEAKER CUSTOMIZER LOGIC DECK ---
+        const CustomizerConfig = {
+            material: 'matte',
+            accent: '#2cfcda',
+            mCost: 0,
+            cCost: 0,
+            basePrice: 180
+        };
+
+        function setSneakerMaterial(type) {
+            CustomizerConfig.material = type;
+            const body = document.getElementById('sneaker-body');
+            const sole = document.getElementById('sneaker-sole');
+            const heel = document.getElementById('sneaker-heel');
+            const statusTag = document.getElementById('custom-status-tag');
+            const weightTag = document.getElementById('custom-weight-tag');
+            const matPrice = document.getElementById('custom-price-material');
+
+            // Highlight buttons
+            ['matte', 'carbon', 'cyber'].forEach(t => {
+                const btn = document.getElementById(`mat-btn-${t}`);
+                if (btn) {
+                    if (t === type) {
+                        btn.className = "border border-neonMint/20 bg-neonMint/5 p-4 rounded-2xl flex flex-col items-center justify-center gap-1 transition text-white";
+                    } else {
+                        btn.className = "border border-white/5 bg-void p-4 rounded-2xl flex flex-col items-center justify-center gap-1 transition text-zinc-400 hover:border-neonMint";
+                    }
+                }
+            });
+
+            if (type === 'matte') {
+                body.setAttribute('fill', '#0c0c11');
+                sole.setAttribute('fill', '#2a2a2f');
+                heel.setAttribute('fill', '#1f1f24');
+                CustomizerConfig.mCost = 0;
+                weightTag.textContent = "MASS // 280G_RETINA";
+                statusTag.textContent = "STATUS // CONFIGURING_MATTE";
+                matPrice.textContent = "+$0.00";
+                playSynthTone(293.66, 'sine', 0.1, 0.03); // Low key paint chime
+            } else if (type === 'carbon') {
+                body.setAttribute('fill', '#1a1a20');
+                sole.setAttribute('fill', '#15151a');
+                heel.setAttribute('fill', '#0c0c11');
+                CustomizerConfig.mCost = 35;
+                weightTag.textContent = "MASS // 240G_LIGHTWEIGHT";
+                statusTag.textContent = "STATUS // CARBON_REINFORCED";
+                matPrice.textContent = "+$35.00";
+                playSynthTone(587.33, 'triangle', 0.15, 0.03); // Carbon switch sound
+            } else if (type === 'cyber') {
+                body.setAttribute('fill', '#14141d');
+                sole.setAttribute('fill', 'url(#neon-glow-grad)');
+                heel.setAttribute('fill', '#2cfcda20');
+                CustomizerConfig.mCost = 60;
+                weightTag.textContent = "MASS // 295G_POWERED";
+                statusTag.textContent = "STATUS // NEON_CORE_COMPILED";
+                matPrice.textContent = "+$60.00";
+                playSynthTone(880, 'sine', 0.25, 0.04); // Neon glow pulse sound
+            }
+
+            updateSneakerTotalPrice();
+        }
+
+        function setSneakerAccent(hexColor, name) {
+            CustomizerConfig.accent = hexColor;
+            document.getElementById('sneaker-accent').setAttribute('fill', hexColor);
+            
+            // Adjust Kanban graphics
+            const statusTag = document.getElementById('custom-status-tag');
+            statusTag.textContent = `STATUS // ACCENT_MUTATED_TO_${name}`;
+            
+            // Set dynamic prices for premium custom paints
+            const colorPrice = document.getElementById('custom-price-color');
+            if (hexColor === '#2cfcda') {
+                CustomizerConfig.cCost = 0;
+                colorPrice.textContent = "+$0.00";
+            } else {
+                CustomizerConfig.cCost = 15;
+                colorPrice.textContent = "+$15.00";
+            }
+
+            playSynthTone(440, 'sine', 0.08, 0.03); // Tone sweep
+            updateSneakerTotalPrice();
+        }
+
+        function updateSneakerTotalPrice() {
+            const total = CustomizerConfig.basePrice + CustomizerConfig.mCost + CustomizerConfig.cCost;
+            document.getElementById('custom-price-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function simulateOrderCheckout() {
+            playSynthTone(1046.50, 'sine', 0.3, 0.05); // Cash register beep
+            const statusTag = document.getElementById('custom-status-tag');
+            statusTag.textContent = "STATUS // ORDER_COMPILED_TRANSMITTING";
+            
+            // Temporary glow trigger on sneaker
+            const sneaker = document.getElementById('sneaker-svg');
+            sneaker.classList.add('scale-105', 'drop-shadow-[0_40px_80px_rgba(var(--primary-rgb),0.6)]');
+            setTimeout(() => {
+                sneaker.classList.remove('scale-105', 'drop-shadow-[0_40px_80px_rgba(var(--primary-rgb),0.6)]');
+                statusTag.textContent = "STATUS // DEPLOYMENT_SUCCESSFUL";
+            }, 1200);
+        }
+
+        // --- 10. RESPONSIVE ACCORDION GALLERY ACTIONS ---
+        const accordionCards = document.querySelectorAll('.expandable-card');
+        accordionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                accordionCards.forEach(c => c.classList.remove('active-card'));
+                card.classList.add('active-card');
+            });
+        });
+
+        // --- 11. DETAIL CASE STUDIES SOURCE MATRIX ---
+        const ProjectManifestDetails = {
+            'lnv-seafood': {
+                niche: 'Commercial Retail / Java MVC',
+                title: 'LNV Seafood Management System',
+                github: 'https://github.com/sehansassara/finalProject',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">A specialized enterprise desktop utility logistics database framework engineered to handle high-density maritime inventory operations cleanly.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Translating volatile inventory changes, managing real-time SQL update queues, and implementing robust jasper billing streams without thread locks.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Configured architectural Model-View-Controller pattern separations.</li>
+                        <li>Automated local database queue updates via MySQL threads.</li>
+                        <li>Implemented responsive modular layouts for operational efficiency.</li>
+                    </ul>
+                `
+            },
+            'layered-seafood': {
+                niche: 'Advanced System Architecture',
+                title: 'Seafood System (Layered Architecture)',
+                github: 'https://github.com/sehansassara/finalProject-convert',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">Refactoring a standard monolithic MVC transactional system into modularized decoupled layers consisting of service tiers, controllers, and DAO interfaces.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Minimizing structural dependencies and logic bleeding across packages while sustaining transaction speeds.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Isolated database controllers clean inside independent Service segments.</li>
+                        <li>Integrated customizable dependency schemas reducing startup latency metrics.</li>
+                        <li>Upgraded localized error tracking limits.</li>
+                    </ul>
+                `
+            },
+            'connect-four': {
+                niche: 'Algorithmic Trees / OOP AI',
+                title: 'Connect 4 Interactive Game (OOP AI)',
+                github: 'https://github.com/sehansassara/connect-four-game-assignment',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">An interactive console and desktop game matching human coordinate placements against a predictive search engine logic deck.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Evaluating grid position values dynamically within 15ms constraints to avoid animation frame drops.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Constructed precise class models storing visual coordinates dynamically.</li>
+                        <li>Formulated quick tree search patterns mapping optimal defensive parameters.</li>
+                        <li>Maintained standard keyboard event systems for user inputs.</li>
+                    </ul>
+                `
+            },
+            'supermarket-inv': {
+                niche: 'Inventory Database / Java Standard',
+                title: 'Supermarket Inventory System',
+                github: 'https://github.com/sehansassara/supermarket',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">A lightweight, highly resilient console database manager focusing on catalog adjustments, secure credential lookups, and transaction logging.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Securing persistent storage loops locally inside pure standard Java environments without external dependencies.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Programmed procedural search matrices traversing stored items parameters smoothly.</li>
+                        <li>Integrated custom file-writing streams safeguarding database variables locally.</li>
+                        <li>Created responsive text visual maps.</li>
+                    </ul>
+                `
+            },
+            'eca-capstone': {
+                niche: 'Enterprise Cloud Application / Full-Stack',
+                title: 'ECA Campus Management System',
+                github: 'https://github.com/sassarasehan/Capstone-Project-Webapp',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">A modern frontend application for the Enterprise Cloud Application (ECA) module, providing comprehensive UI for managing students, academic programs, and enrollments through a microservices API Gateway.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Integrating Next.js 16 with App Router, managing complex form validation, coordinating enrollments with program filtering, and maintaining responsive design across all management interfaces.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Built dashboard with stats overview and real-time enrollment tracking.</li>
+                        <li>Implemented full CRUD operations for students, programs, and enrollments.</li>
+                        <li>Integrated Axios HTTP client with centralized API configuration.</li>
+                        <li>Designed responsive layouts with Tailwind CSS and ShadCN UI components.</li>
+                        <li>Applied Zod schema validation and React Hook Form state management.</li>
+                    </ul>
+                `
+            },
+            'sass-money-manager': {
+                niche: 'Mobile Development / React Native',
+                title: 'Sass Money Manager App',
+                github: 'https://github.com/sassarasehan/AMD-FINAL-PROJECT',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">A cross-platform mobile application built with Expo and React Native for comprehensive personal finance management, tracking expenses, budgets, and financial goals.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Implementing file-based routing with Expo Router, managing state across screens, handling financial data persistence, and ensuring smooth cross-platform performance on iOS and Android.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Architected file-based routing system leveraging Expo Router conventions.</li>
+                        <li>Developed responsive native UI components optimized for mobile screens.</li>
+                        <li>Integrated local data persistence for offline-first functionality.</li>
+                        <li>Enabled seamless testing on Android emulator, iOS simulator, and Expo Go.</li>
+                    </ul>
+                `
+            },
+            'travelease': {
+                niche: 'Full-Stack Web Application / E-Commerce',
+                title: 'TravelEase Hotel & Tour Management',
+                github: 'https://github.com/sassarasehan/final_project_aad',
+                html: `
+                    <p class="text-zinc-400 font-light text-sm leading-relaxed">A comprehensive hotel and tour management system enabling customers to book rooms, reserve tour packages, book taxi services, and process secure payments via Stripe integration with real-time availability tracking.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Core Engineering Challenges</h4>
+                    <p class="text-zinc-400 font-light text-xs leading-relaxed">Managing concurrent bookings, real-time payment processing, coordinating multiple resource types, sending transactional emails, and building admin dashboards with payment analytics.</p>
+                    <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-6">Completed Accomplishments</h4>
+                    <ul class="list-disc list-inside space-y-2 text-zinc-400 text-xs font-light">
+                        <li>Built responsive frontend with semantic HTML, CSS animations, and vanilla JavaScript.</li>
+                        <li>Engineered Spring Boot backend with comprehensive REST API architecture.</li>
+                        <li>Integrated Stripe payment gateway for secure transaction processing.</li>
+                        <li>Implemented email notification system for booking confirmations.</li>
+                        <li>Developed admin dashboard with payment analytics and resource management.</li>
+                        <li>Configured MySQL database with optimized queries for real-time availability.</li>
+                    </ul>
+                `
+            }
+        };
+
+        const detailsPanel = document.getElementById('case-study-sheet');
+        const detailsNiche = document.getElementById('sheet-project-niche');
+        const detailsContent = document.getElementById('sheet-case-content');
+        const detailsGithub = document.getElementById('sheet-github-btn');
+        const backdrop = document.getElementById('case-study-backdrop');
+
+        function openCaseStudy(projId) {
+            const info = ProjectManifestDetails[projId];
+            if(!info || !detailsPanel) return;
+
+            detailsNiche.textContent = info.niche;
+            detailsGithub.href = info.github;
+
+            detailsContent.innerHTML = `
+                <h3 class="text-2xl font-tech font-bold text-white tracking-tight leading-tight">${info.title}</h3>
+                <div class="h-px bg-white/5"></div>
+                ${info.html}
+            `;
+
+            detailsPanel.classList.remove('hidden');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => {
+                detailsPanel.classList.add('active');
+                backdrop.classList.add('opacity-100');
+            }, 50);
+        }
+
+        function closeCaseStudy() {
+            if(!detailsPanel) return;
+            detailsPanel.classList.remove('active');
+            backdrop.classList.remove('opacity-100');
+            setTimeout(() => {
+                detailsPanel.classList.add('hidden');
+                backdrop.classList.add('hidden');
+            }, 500);
+        }
+
+        // --- 12. EXPONENTIAL BACKOFF FOR DISPATCHING GEMINI STUDIOS CALLS ---
+        async function queryWithExponentialBackoff(endpoint, opts, retries = 4, delay = 1000) {
+            try {
+                const response = await fetch(endpoint, opts);
+                if(response.status === 429 && retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return queryWithExponentialBackoff(endpoint, opts, retries - 1, delay * 2);
+                }
+                return response;
+            } catch (err) {
+                if (retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return queryWithExponentialBackoff(endpoint, opts, retries - 1, delay * 2);
+                }
+                throw err;
+            }
+        }
+
+        async function postToGemini(userText, systemDirective) {
+            const userTokenInput = 'AIzaSyCJCCCEssjPbAo_vWlmoXBPFzmPcJI-gj8'
+            const apiToken = userTokenInput || ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiToken}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userText }] }],
+                systemInstruction: { parts: [{ text: systemDirective }] }
+            };
+
+            const resp = await queryWithExponentialBackoff(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if(!resp.ok) {
+                const errData = await resp.json();
+                throw new Error(errData.error?.message || `HTTP Service Exception: ${resp.status}`);
+            }
+
+            const data = await resp.json();
+            const compiledText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if(!compiledText) throw new Error("Received anomalous blank parsing indices.");
+            return compiledText;
+        }
+
+        // Sassa Twin Context Directives
+        const SassaTwinDirective = `
+            You are the specialized AI Digital Twin representing Sehan Sassara, whose nickname is "Sass" or "Sassa".
+            You speak with an elegant, technically confident, futuristic, design-centric, and highly professional tone.
+            Use first-person singular ("I", "me", "my").
+            
+            Personal & Career Coordinates:
+            - Aiming for elite UI/UX design paths as your main career focus.
+            - Currently pursuing software engineering studies at the Institute of Software Engineering (IJSE).
+            - Specializes in bridging high-fidelity aesthetic designs (Figma spatial grids) with layered backend components.
+            - Deep context: Born July 31, 2002. From Raththahena, Hiriwadunna, Sri Lanka.
+            - Active Projects:
+                1. LNV Seafood Management (Java MVC, MySQL threads, JasperReports).
+                2. Seafood Layered Refactoring (DAO modular pattern converters).
+                3. Connect 4 Interactive Game AI (OOP grid arrays, search tree logic).
+                4. Supermarket Inventory Database Manager.
+            - Passion outlets: Play competitive divisional volleyball. Explain how athletic reflexes condition you to handle complex architectural pressures and maintain focus during tight project deliveries.
+            
+            Draft brief, direct, sophisticated sentences matching a world-class UI/UX technical architect's persona.
+        `;
+
+        const chatLog = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        function appendMessageBubble(label, text, isUserMsg = false) {
+            const block = document.createElement('div');
+            block.className = `flex flex-col gap-1.5 max-w-[85%] ${isUserMsg ? 'self-end items-end' : 'self-start items-start'}`;
+
+            const bubble = document.createElement('div');
+            bubble.className = isUserMsg 
+                ? 'bg-neonMint text-void font-semibold py-3.5 px-5 rounded-2xl rounded-tr-none'
+                : 'bg-neonMint/5 text-zinc-300 py-3.5 px-5 rounded-2xl rounded-tl-none border border-neonMint/10 leading-relaxed';
+            
+            bubble.textContent = text;
+            block.appendChild(bubble);
+
+            const meta = document.createElement('span');
+            meta.className = 'text-[8px] font-tech tracking-widest text-zinc-600 px-2';
+            meta.textContent = label;
+            block.appendChild(meta);
+
+            chatLog.appendChild(block);
+            chatLog.scrollTop = chatLog.scrollHeight;
+            return bubble;
+        }
+
+        async function executeTwinChat(inputVal) {
+            appendMessageBubble('USER_COORDINATE', inputVal, true);
+
+            const pendingBubble = appendMessageBubble('SYS_TWIN (PROCESSING...)', '...');
+            pendingBubble.classList.add('blink-cursor');
+
+            try {
+                const responseText = await postToGemini(inputVal, SassaTwinDirective);
+                pendingBubble.classList.remove('blink-cursor');
+                pendingBubble.textContent = "";
+
+                let index = 0;
+                const typingTimer = setInterval(() => {
+                    if (index < responseText.length) {
+                        pendingBubble.textContent += responseText.charAt(index);
+                        index++;
+                        chatLog.scrollTop = chatLog.scrollHeight;
+                    } else {
+                        clearInterval(typingTimer);
+                    }
+                }, 10);
+
+            } catch (err) {
+                console.error(err);
+                pendingBubble.classList.remove('blink-cursor');
+                pendingBubble.className = "bg-red-500/5 border border-red-500/20 text-red-400 p-4 rounded-2xl font-sans";
+                pendingBubble.textContent = "Coordinate transmission failure. Supply your custom Gemini Token in Sassa's Terminal config above to bypass traffic constraints.";
+            }
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = chatInput.value.trim();
+            if(msg) {
+                executeTwinChat(msg);
+                chatInput.value = "";
+            }
+        });
+
+        function sendQuickQuestion(promptMsg) {
+            executeTwinChat(promptMsg);
+        }
+
+        // --- 13. SYSTEM ARCHITECT BLUEPRINT ENGINE WITH SCHEMATIC VECTOR GENERATOR ---
+        const blueprintEmpty = document.getElementById('blueprint-empty-view');
+        const blueprintArea = document.getElementById('blueprint-rendered-area');
+        const blueprintBtn = document.getElementById('blueprint-btn');
+        const canvasMock = document.getElementById('blueprint-canvas-mock');
+        const sketchpad = document.getElementById('blueprint-sketchpad');
+
+        const BlueprintPlannerDirective = `
+            You are Sehan Sassara's Spatial UI/UX Project Scope Blueprint Generator.
+            Analyze client constraints and construct a highly technical structural roadmap brief.
+            
+            Incorporate crisp high-tech HTML components inside your output:
+            - Use <h4 class="text-xs font-tech font-bold text-neonMint tracking-widest uppercase mt-5 mb-2"> for subheadings.
+            - Use <p class="text-xs text-zinc-400 mb-3 font-light leading-relaxed"> for text blocks.
+            - Use <ul class="list-disc list-inside text-xs text-zinc-400 space-y-1.5 mb-4 font-light"> for points.
+            
+            Generate details under four exact modules:
+            1. Spatial User Flow Mapping
+            2. Figma UI Screen Architecture (Specifying obsidian values, glass coordinates, and margins)
+            3. Recommended Software Stack (Java Layered MVC backends or responsive Tailwind FRONTEND grids)
+            4. Phased Milestones Roadmap
+        `;
+
+        async function architectProjectBrief() {
+            const targetNiche = document.getElementById('blueprint-niche').value;
+            const styleAesthetic = document.getElementById('blueprint-aesthetic').value;
+            const coreBrief = document.getElementById('blueprint-idea').value.trim();
+
+            if(!coreBrief) {
+                document.getElementById('blueprint-idea').focus();
+                return;
+            }
+
+            blueprintEmpty.innerHTML = `
+                <i class="ph ph-circle-notch animate-spin text-2xl text-neonMint"></i>
+                <p class="text-[9px] font-tech tracking-widest text-zinc-400 mt-2">COMPILING BLUEPRINT SCHEMAS... LOGS_OK</p>
+            `;
+            blueprintEmpty.classList.remove('hidden');
+            blueprintArea.classList.add('hidden');
+            canvasMock.classList.add('hidden');
+            blueprintBtn.disabled = true;
+
+            const compositeBriefPrompt = `
+                Generate a premium UI/UX architectural roadmap:
+                - Target Niche: ${targetNiche}
+                - Style Aesthetics Coordinate: ${styleAesthetic}
+                - Core Feature Requirement: ${coreBrief}
+            `;
+
+            try {
+                const solutionMarkup = await postToGemini(compositeBriefPrompt, BlueprintPlannerDirective);
+                
+                // Play complex compiling sonic sequence
+                playSynthTone(220, 'sine', 0.2, 0.05);
+                setTimeout(() => playSynthTone(440, 'triangle', 0.1, 0.04), 100);
+                setTimeout(() => playSynthTone(880, 'sine', 0.15, 0.03), 200);
+
+                blueprintEmpty.classList.add('hidden');
+                blueprintArea.innerHTML = solutionMarkup;
+                blueprintArea.classList.remove('hidden');
+                
+                // Uncover visual mockup canvas
+                canvasMock.classList.remove('hidden');
+                generateVisualWireframeMockup(targetNiche);
+
+            } catch (err) {
+                console.error(err);
+                blueprintEmpty.innerHTML = `
+                    <i class="ph ph-warning text-2xl text-red-500"></i>
+                    <p class="text-xs font-bold text-red-400 mt-2">Blueprint Interrupted</p>
+                    <p class="text-[9px] text-zinc-500 max-w-xs mx-auto mt-1">Please input your secure Sandbox Gemini API Token in the Sassa Twin terminal on the left to bypass compiling thresholds.</p>
+                `;
+            } finally {
+                blueprintBtn.disabled = false;
+            }
+        }
+
+        // Draw dynamic architectural blueprint layout cards on the preview canvas
+        function generateVisualWireframeMockup(niche) {
+            sketchpad.innerHTML = ''; // Purge blank markers
+            
+            // Build absolute wireframe container dynamically
+            const wireframeContainer = document.createElement('div');
+            wireframeContainer.className = "w-full h-full flex flex-col justify-between text-[7px] font-tech text-neonMint/40 uppercase gap-1 p-2";
+
+            // Visual header bar
+            const header = document.createElement('div');
+            header.className = "h-4 border border-neonMint/20 rounded flex items-center justify-between px-1.5 bg-neonMint/5";
+            header.innerHTML = `<span>[LOGO]</span><div class="flex gap-2"><span>[NAV_1]</span><span>[NAV_2]</span></div>`;
+            wireframeContainer.appendChild(header);
+
+            // Visual Main Hero element
+            const heroGrid = document.createElement('div');
+            heroGrid.className = "flex-grow border border-neonMint/10 rounded flex flex-col justify-center items-center relative my-1 bg-neonMint/[0.01]";
+            heroGrid.innerHTML = `
+                <div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_48%,rgba(var(--primary-rgb),0.1)_50%,transparent_52%)]"></div>
+                <span class="text-[8px] tracking-widest text-neonMint/50 font-bold">HERO_BANNER_SECTION</span>
+                <span class="text-[6px] text-zinc-600 mt-0.5">${niche.toUpperCase()}</span>
+            `;
+            wireframeContainer.appendChild(heroGrid);
+
+            // Visual Dual Bento Row
+            const bentoRow = document.createElement('div');
+            bentoRow.className = "h-8 grid grid-cols-3 gap-1";
+            bentoRow.innerHTML = `
+                <div class="border border-neonMint/10 rounded bg-neonMint/[0.02]"></div>
+                <div class="col-span-2 border border-neonMint/20 rounded bg-neonMint/5 flex items-center justify-center font-bold"><span>[CTA_BUTTON]</span></div>
+            `;
+            wireframeContainer.appendChild(bentoRow);
+
+            sketchpad.appendChild(wireframeContainer);
+        }
+
+   
+        // 9. CLIENT CONTACT TRANSMISSION FORM
+        const contactForm = document.getElementById('contact-form');
+        const contactSubmit = document.getElementById('contact-submit');
+        const contactSuccess = document.getElementById('contact-success');
+        const contactName = document.getElementById('contact-name');
+        const contactEmail = document.getElementById('contact-email');
+        const contactReplyTo = document.getElementById('contact-reply-to');
+        const contactProject = document.getElementById('contact-project');
+        const contactMessage = document.getElementById('contact-message');
+
+        // Replace these values with your EmailJS public key, service ID, and template ID.
+        const EMAILJS_PUBLIC_KEY = 'pYgNfUOuj3l8ITfmY';
+        const EMAILJS_SERVICE_ID = 'service_ixd0sqf';
+        const EMAILJS_TEMPLATE_ID = 'template_8rj4p1h';
+
+
+        const emailjsLoaded = typeof window.emailjs !== 'undefined';
+        if (emailjsLoaded) {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+        }
+
+        if(contactForm && contactSubmit && contactSuccess && contactName && contactEmail && contactProject && contactMessage) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nameValue = contactName.value.trim();
+                const emailValue = contactEmail.value.trim();
+                const projectValue = contactProject.value.trim();
+                const messageValue = contactMessage.value.trim();
+                if (!emailjsLoaded) {
+                    alert('The EmailJS SDK failed to load. Please refresh the page or check your network connection.');
+                    return;
+                }
+
+                if (!nameValue || !emailValue || !projectValue || !messageValue) {
+                    return;
+                }
+
+                document.getElementById('contact-from-name').value = nameValue;
+                contactReplyTo.value = emailValue;
+                contactSubmit.disabled = true;
+                contactSubmit.innerHTML = `<i class="ph ph-circle-notch animate-spin mr-1 text-sm"></i> Transmitting Signal...`;
+
+                emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, contactForm, EMAILJS_PUBLIC_KEY)
+                .then(() => {
+                    contactForm.reset();
+                    contactSuccess.classList.remove('hidden');
+                })
+                .catch((err) => {
+                    console.error('EmailJS sendForm error:', err);
+                    const errorMessage = err?.text || err?.statusText || err?.message || 'EmailJS failed to send.';
+                    alert(`EmailJS failed to send: ${errorMessage}. Please check your EmailJS keys, service/template ID, or use the email address shown in the Contact section.`);
+                })
+                .finally(() => {
+                    contactSubmit.innerHTML = `<span>Submit Signal</span> <i class="ph ph-paper-plane-tilt text-sm font-bold"></i>`;
+                    contactSubmit.disabled = false;
+                    setTimeout(() => {
+                        contactSuccess.classList.add('hidden');
+                    }, 5000);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
